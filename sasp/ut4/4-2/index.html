@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="4.2 - Modelos de producción y consumo." name="description"/>
+<title>4.2 - Modelos de producción y consumo</title>
+<link href="../../../img/favicon.png?v=5" rel="icon" type="image/png"/>
+<link href="../../../css/estilos.css" rel="stylesheet"/>
+<style>
+
+    /* ==========================================
+       ESTRUCTURA DE LA UT
+    ========================================== */
+
+    .pagina-ut {
+      display: grid;
+      grid-template-columns: 280px 1fr 260px;
+      min-height: calc(100vh - 68px);
+    }
+
+
+    /* ==========================================
+       COLUMNA IZQUIERDA
+    ========================================== */
+
+    .sidebar {
+      border-right: 1px solid var(--borde);
+      background-color: var(--fondo-pagina);
+
+      padding: 12px 10px 30px;
+
+      position: sticky;
+      top: 68px;
+
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+
+    .sidebar-modulo {
+      display: block;
+      margin-bottom: 8px;
+      padding: 8px 14px;
+      color: #626873;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+      border-radius: 6px;
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .sidebar-modulo:hover {
+      color: var(--verde-principal);
+      background-color: #f3f4f6;
+    }
+
+    body.modo-oscuro .sidebar-modulo:hover {
+      background-color: #273244;
+    }
+
+    .sidebar-ut {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+
+      background-color: #f1f1f1;
+      border-radius: 5px;
+
+      color: var(--verde-principal);
+
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .sidebar-ut-activa {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flecha-ut-abierta {
+      flex-shrink: 0;
+      font-size: 22px;
+      color: #777;
+    }
+
+    .sidebar-ut-cerrada {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      color: #626873;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.35;
+      border-radius: 6px;
+      transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+    }
+
+    .sidebar-ut-cerrada:hover {
+      background-color: #f3f4f6;
+      color: var(--verde-principal);
+    }
+
+    body.modo-oscuro .sidebar-ut-cerrada:hover {
+      background-color: #273244;
+    }
+
+    body.modo-oscuro .sidebar-ut {
+      background-color: #273244;
+      color: #5ed28a;
+    }
+
+    .lista-apartados {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .enlace-apartado {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+
+      padding: 11px 14px;
+
+      color: #626873;
+
+      text-decoration: none;
+
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+
+      border-radius: 6px;
+
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .enlace-apartado:hover {
+      background-color: #f3f4f6;
+      color: var(--verde-principal);
+    }
+
+    body.modo-oscuro .enlace-apartado:hover {
+      background-color: #273244;
+    }
+
+    .flecha-apartado {
+      flex-shrink: 0;
+
+      color: #8b8b8b;
+
+      font-size: 22px;
+    }
+    /* ==========================================
+   MENÚ LATERAL DESPLEGABLE
+========================================== */
+
+.menu-desplegable {
+  width: 100%;
+}
+
+
+/* Cabecera de una UT o de un apartado */
+
+.menu-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  width: 100%;
+
+  border-radius: 6px;
+}
+
+
+/* UT en la que estamos actualmente */
+
+.menu-cabecera-activa {
+  background-color: #f1f1f1;
+}
+
+.menu-cabecera-activa > .menu-titulo {
+  color: var(--verde-principal);
+}
+
+
+/* Texto/enlace de la UT o apartado */
+
+.menu-titulo {
+  flex: 1;
+
+  display: block;
+
+  padding: 11px 8px 11px 14px;
+
+  color: #626873;
+
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+
+  text-decoration: none;
+}
+
+.menu-titulo:hover {
+  color: var(--verde-principal);
+}
+
+
+/* Botón de la flecha */
+
+.boton-desplegar {
+  width: 36px;
+  height: 36px;
+
+  margin-right: 5px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #777;
+
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.boton-desplegar:hover {
+  background-color: #e5e7eb;
+  color: var(--verde-principal);
+}
+
+
+/* ==========================================
+   CONTENIDO DESPLEGABLE
+========================================== */
+
+.submenu {
+  display: none;
+}
+
+.submenu.submenu-abierto {
+  display: block;
+}
+
+
+/* ==========================================
+   APARTADOS DE UNA UT
+========================================== */
+
+.menu-apartado {
+  margin-left: 14px;
+}
+
+.menu-apartado .menu-titulo {
+  padding-top: 9px;
+  padding-bottom: 9px;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* Apartados que NO tienen subapartados */
+
+.enlace-apartado-simple {
+  display: block;
+
+  margin-left: 14px;
+  padding: 10px 14px;
+
+  color: #626873;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-decoration: none;
+
+  border-radius: 6px;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.enlace-apartado-simple:hover {
+  background-color: #f3f4f6;
+  color: var(--verde-principal);
+}
+
+
+/* ==========================================
+   SUBAPARTADOS DE LOS APARTADOS
+========================================== */
+
+.submenu-apartados {
+  margin: 2px 0 5px 28px;
+
+  border-left: 2px solid #e0e3e7;
+}
+
+.submenu-apartados a {
+  display: block;
+
+  padding: 7px 10px;
+
+  color: #777d87;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+
+  text-decoration: none;
+}
+
+.submenu-apartados a:hover {
+  color: var(--verde-principal);
+}
+
+
+/* ==========================================
+   MODO OSCURO DEL MENÚ
+========================================== */
+
+body.modo-oscuro .menu-cabecera-activa {
+  background-color: #273244;
+}
+
+body.modo-oscuro .boton-desplegar:hover {
+  background-color: #334155;
+}
+
+body.modo-oscuro .enlace-apartado-simple:hover {
+  background-color: #273244;
+}
+
+body.modo-oscuro .submenu-apartados {
+  border-left-color: #3a4659;
+}
+
+
+    /* ==========================================
+       ZONA CENTRAL
+    ========================================== */
+
+    .contenido-ut {
+      padding: 28px 34px 70px;
+
+      max-width: 1150px;
+      width: 100%;
+    }
+
+    .migas {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 30px;
+
+      font-size: 14px;
+    }
+
+    .miga-inicio {
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .miga-separador {
+      color: #999;
+      font-size: 22px;
+    }
+
+    .miga-modulo {
+      color: var(--texto-secundario);
+      text-decoration: none;
+    }
+
+    .miga-modulo:hover {
+      color: var(--verde-principal);
+    }
+
+    .miga-actual {
+      padding: 8px 14px;
+
+      background-color: #f3f3f3;
+      border-radius: 24px;
+
+      color: var(--verde-principal);
+    }
+
+    body.modo-oscuro .miga-actual {
+      background-color: #273244;
+    }
+
+    .contenido-ut h1 {
+      margin: 0 0 30px;
+
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.12;
+    }
+
+    .introduccion-ut {
+      max-width: 980px;
+
+      font-size: 19px;
+      line-height: 1.75;
+    }
+
+    .introduccion-ut p {
+      margin: 0 0 20px;
+    }
+    /* ==========================================
+     CONTENIDO DE LOS APARTADOS
+    ========================================== */
+
+    .apartado-ut {
+      margin-top: 55px;
+      scroll-margin-top: 95px;
+    }
+
+    .apartado-ut h2 {
+      margin: 0 0 24px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+
+    .apartado-ut h3 {
+      margin: 34px 0 16px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .apartado-ut p {
+      margin: 0 0 18px;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .apartado-ut ul {
+      margin: 16px 0 24px;
+      padding-left: 28px;
+    }
+
+    .apartado-ut li {
+      margin-bottom: 10px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+
+    /* ==========================================
+     CAJAS DE LOS APUNTES
+    ========================================== */
+
+    .caja {
+      margin: 28px 0;
+      padding: 18px 20px;
+      border-left: 5px solid;
+      border-radius: 8px;
+      line-height: 1.65;
+    }
+
+    .caja p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .caja-titulo {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .caja-importante {
+      background-color: #eef8f1;
+      border-left-color: #2f9e5b;
+    }
+
+    .caja-atencion {
+      background-color: #fff7e8;
+      border-left-color: #e09b27;
+    }
+
+    .caja-ejemplo {
+      background-color: #eef5ff;
+      border-left-color: #3f7acb;
+    }
+
+    .caja-curiosidad {
+      background-color: #f7f1ff;
+      border-left-color: #8b5cc7;
+    }
+
+    body.modo-oscuro .caja-importante {
+      background-color: #20372a;
+    }
+
+    body.modo-oscuro .caja-atencion {
+      background-color: #3b3020;
+    }
+
+    body.modo-oscuro .caja-ejemplo {
+      background-color: #23344a;
+    }
+
+    body.modo-oscuro .caja-curiosidad {
+      background-color: #332944;
+    }
+
+
+    /* ==========================================
+      TABLAS
+    ========================================== */
+
+    .tabla-responsive {
+      width: 100%;
+      margin: 28px 0;
+      overflow-x: auto;
+    }
+
+    .tabla-apuntes {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    .tabla-apuntes th,
+    .tabla-apuntes td {
+      padding: 14px 16px;
+      border: 1px solid var(--borde);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .tabla-apuntes th {
+      background-color: #f1f3f5;
+      font-weight: 700;
+    }
+
+    body.modo-oscuro .tabla-apuntes th {
+      background-color: #273244;
+    }
+
+
+    /* ==========================================
+     ESQUEMA VISUAL
+    ========================================== */
+
+    .esquema-sostenibilidad {
+      max-width: 520px;
+      margin: 30px auto;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .esquema-caja {
+      padding: 16px 20px;
+      background-color: var(--fondo-tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .esquema-flecha {
+      margin: 8px 0;
+      color: var(--verde-principal);
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .esquema-texto {
+      margin: 0 0 8px;
+      color: var(--texto-secundario);
+      font-size: 15px;
+    }
+
+
+    /* ==========================================
+     ACTIVIDAD DE REFLEXIÓN
+    ========================================== */
+
+    .actividad-reflexion {
+      margin: 32px 0;
+      padding: 22px 24px;
+      background-color: #f7f8fa;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+    }
+
+    .actividad-reflexion h3 {
+      margin: 0 0 12px;
+      color: var(--verde-principal);
+      font-size: 20px;
+    }
+
+    .actividad-reflexion p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    body.modo-oscuro .actividad-reflexion {
+      background-color: #232d3d;
+    }
+    /* ==========================================
+   SOLUCIÓN DESPLEGABLE
+========================================== */
+
+.solucion-desplegable {
+  margin-top: 20px;
+}
+
+.solucion-desplegable summary {
+  display: inline-block;
+
+  padding: 10px 16px;
+
+  background-color: #eef8f1;
+
+  border: 1px solid #b9dfc6;
+  border-radius: 7px;
+
+  color: var(--verde-principal);
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.solucion-desplegable summary:hover {
+  background-color: #e2f3e7;
+}
+
+.contenido-solucion {
+  margin-top: 16px;
+
+  padding: 18px 20px;
+
+  background-color: var(--fondo-pagina);
+
+  border-left: 4px solid var(--verde-principal);
+  border-radius: 6px;
+}
+
+.contenido-solucion p {
+  margin: 0 0 12px;
+
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.contenido-solucion p:last-child {
+  margin-bottom: 0;
+}
+
+body.modo-oscuro .solucion-desplegable summary {
+  background-color: #20372a;
+  border-color: #315d40;
+}
+
+
+    /* ==========================================
+       COLUMNA DERECHA
+    ========================================== */
+
+    .indice-derecho {
+      padding: 28px 22px 100px;
+
+      border-left: 1px solid var(--borde);
+
+      position: sticky;
+      top: 68px;
+
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .indice-derecho h2 {
+      margin: 8px 0 20px;
+
+      font-size: 17px;
+      color: #555b65;
+    }
+
+    body.modo-oscuro .indice-derecho h2 {
+      color: #d1d5db;
+    }
+
+    .indice-derecho ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .indice-derecho li {
+      margin-bottom: 12px;
+    }
+
+    .indice-derecho a {
+      color: var(--texto-secundario);
+
+      text-decoration: none;
+
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .indice-derecho a:hover {
+      color: var(--verde-principal);
+    }
+
+
+    /* ==========================================
+       NAVEGACIÓN ANTERIOR / SIGUIENTE
+    ========================================== */
+
+    .navegacion-paginas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+
+      margin-top: 50px;
+    }
+
+    .nav-pagina {
+      min-height: 100px;
+      padding: 18px 20px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+
+      text-decoration: none;
+
+      background-color: var(--fondo-tarjeta);
+    }
+
+    .nav-anterior {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .nav-siguiente {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .nav-etiqueta {
+      margin-bottom: 5px;
+
+      color: var(--texto-secundario);
+
+      font-size: 14px;
+    }
+
+    .nav-pagina strong {
+      color: var(--verde-principal);
+
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .nav-pagina:hover {
+      border-color: var(--verde-principal);
+    }
+
+
+    /* ==========================================
+       RESPONSIVE
+    ========================================== */
+
+    @media (max-width: 1100px) {
+
+      .pagina-ut {
+        grid-template-columns: 250px 1fr;
+      }
+
+      .indice-derecho {
+        display: none;
+      }
+
+    }
+
+    @media (max-width: 760px) {
+
+      .pagina-ut {
+        display: block;
+      }
+
+      .sidebar {
+        position: static;
+
+        width: 100%;
+        height: auto;
+
+        border-right: 0;
+        border-bottom: 1px solid var(--borde);
+      }
+
+      .contenido-ut {
+        padding: 28px 20px 60px;
+      }
+
+      .contenido-ut h1 {
+        font-size: 36px;
+      }
+
+      .navegacion-paginas {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-siguiente {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+    }
+
+  .flujo-41 { padding: 1rem; border: 1px solid currentColor; border-radius: 8px; text-align:center; font-weight:600; line-height:1.8; }
+</style>
+</head>
+<body>
+<!-- ==========================================
+       BARRA SUPERIOR
+  ========================================== -->
+<header class="navbar">
+<a class="inicio" href="../../../index.html">
+<img alt="" class="icono-profesora" src="../../../img/profesora-castana.png?v=2"/>
+<span>Inicio</span>
+</a>
+<nav aria-label="Módulos formativos" class="menu-modulos" id="menuModulos"></nav>
+<button aria-label="Cambiar entre modo claro y oscuro" class="boton-tema" id="botonTema" title="Cambiar tema" type="button">
+      ☀️
+    </button>
+</header>
+<!-- ==========================================
+       ESTRUCTURA PRINCIPAL
+  ========================================== -->
+<div class="pagina-ut">
+<!-- ==========================================
+         COLUMNA IZQUIERDA
+    ========================================== -->
+<aside class="sidebar">
+<!-- VOLVER AL MÓDULO -->
+<a class="sidebar-modulo" href="../../index.html">
+    Sostenibilidad aplicada al sistema productivo
+  </a>
+<!-- ==========================================
+       UT1
+  ========================================== -->
+<a class="sidebar-ut-cerrada" href="../../ut1/index.html">
+<span>
+      UT1 - Sostenibilidad, desarrollo sostenible y criterios ASG
+    </span>
+<span>›</span>
+</a>
+<!-- UT2 -->
+<a class="sidebar-ut-cerrada" href="../../ut2/index.html">
+<span>UT2 - Retos ambientales y sociales</span><span>›</span>
+</a>
+<!-- UT3 -->
+<a class="sidebar-ut-cerrada" href="../../ut4/index.html"><span>UT3 - Sostenibilidad en el desempeño profesional y personal</span><span>›</span></a>
+<!-- UT4 -->
+<div class="menu-desplegable">
+<div class="menu-cabecera menu-cabecera-activa">
+<a class="menu-titulo" href="../index.html">UT4 - Economía circular, ciclo de vida y ecodiseño</a>
+<button aria-expanded="true" aria-label="Mostrar u ocultar los apartados de la UT4" class="boton-desplegar" data-target="submenu-ut4" type="button">⌄</button>
+</div>
+<div class="submenu submenu-abierto" id="submenu-ut4">
+<!-- 4.1 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../4-1/index.html">4.1 Introducción</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 4.1" class="boton-desplegar" data-target="submenu-4-1" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-4-1">
+<a href="../4-1/index.html#el-agotamiento-de-los-recursos-naturales">El agotamiento de los recursos naturales</a>
+<a href="../4-1/index.html#la-necesidad-de-transformar-el-modelo-productivo">La necesidad de transformar el modelo productivo</a>
+<a href="../4-1/index.html#la-sostenibilidad-en-la-produccion-y-el-consumo">La sostenibilidad en la producción y el consumo</a>
+<a href="../4-1/index.html#la-economia-circular-en-el-sector-tecnologico">La economía circular en el sector tecnológico</a>
+</div>
+</div>
+<!-- 4.2 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera menu-cabecera-activa">
+<a class="menu-titulo" href="index.html">4.2 Modelos de producción y consumo</a>
+<button aria-expanded="true" aria-label="Mostrar u ocultar los subapartados del 4.2" class="boton-desplegar" data-target="submenu-4-2" type="button">⌄</button>
+</div>
+<div class="submenu submenu-apartados submenu-abierto" id="submenu-4-2">
+<a href="#concepto-y-caracteristicas-de-la-economia-lineal">Concepto y características de la economía lineal</a>
+<a href="#etapas-del-modelo-de-produccion-lineal">Etapas del modelo de producción lineal</a>
+<a href="#el-consumismo-causas-y-consecuencias">El consumismo: causas y consecuencias</a>
+<a href="#consumo-responsable-y-economia-de-la-funcionalidad">Consumo responsable y economía de la funcionalidad</a>
+<a href="#huella-ecologica-y-huella-de-carbono">Huella ecológica y huella de carbono</a>
+</div>
+</div>
+<!-- 4.3 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../4-3/index.html">4.3 La economía circular y la regla de las 7R</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 4.3" class="boton-desplegar" data-target="submenu-4-3" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-4-3">
+<a href="../4-3/index.html#concepto-y-principios-de-la-economia-circular">Concepto y principios de la economía circular</a>
+<a href="../4-3/index.html#diferencias-entre-economia-lineal-y-economia-circular">Diferencias entre economía lineal y economía circular</a>
+<a href="../4-3/index.html#de-las-3r-a-las-7r">De las 3R a las 7R</a>
+<a href="../4-3/index.html#aplicacion-de-las-7r-al-sector-informatico">Aplicación de las 7R al sector informático</a>
+<a href="../4-3/index.html#estrategia-espanola-de-economia-circular-espana-circular-2030">Estrategia Española de Economía Circular: España Circular 2030</a>
+</div>
+</div>
+<!-- 4.4 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../4-4/index.html">4.4 La economía verde</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 4.4" class="boton-desplegar" data-target="submenu-4-4" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-4-4">
+<a href="../4-4/index.html#concepto-y-objetivos-de-la-economia-verde">Concepto y objetivos de la economía verde</a>
+<a href="../4-4/index.html#principios-y-principales-tendencias">Principios y principales tendencias</a>
+<a href="../4-4/index.html#diferencias-y-semejanzas-entre-economia-verde-y-circular">Diferencias y semejanzas entre economía verde y circular</a>
+<a href="../4-4/index.html#beneficios-ambientales-sociales-y-economicos">Beneficios ambientales, sociales y económicos</a>
+<a href="../4-4/index.html#aplicacion-de-la-economia-verde-al-sector-tecnologico">Aplicación de la economía verde al sector tecnológico</a>
+</div>
+</div>
+<!-- 4.5 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../4-5/index.html">4.5 Ciclo de vida de un producto</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 4.5" class="boton-desplegar" data-target="submenu-4-5" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-4-5">
+<a href="../4-5/index.html#concepto-y-etapas-del-ciclo-de-vida">Concepto y etapas del ciclo de vida</a>
+<a href="../4-5/index.html#impactos-ambientales-asociados-a-cada-etapa">Impactos ambientales asociados a cada etapa</a>
+<a href="../4-5/index.html#analisis-del-ciclo-de-vida-acv">Análisis del ciclo de vida (ACV)</a>
+<a href="../4-5/index.html#fases-del-analisis-del-ciclo-de-vida">Fases del análisis del ciclo de vida</a>
+<a href="../4-5/index.html#aplicacion-del-acv-a-productos-tecnologicos">Aplicación del ACV a productos tecnológicos</a>
+</div>
+</div>
+<!-- 4.6 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../4-6/index.html">4.6 La obsolescencia programada</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 4.6" class="boton-desplegar" data-target="submenu-4-6" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-4-6">
+<a href="../4-6/index.html#concepto-de-obsolescencia-programada">Concepto de obsolescencia programada</a>
+<a href="../4-6/index.html#tipos-de-obsolescencia">Tipos de obsolescencia</a>
+<a href="../4-6/index.html#consecuencias-ambientales-economicas-y-sociales">Consecuencias ambientales, económicas y sociales</a>
+<a href="../4-6/index.html#estrategias-para-prevenir-la-obsolescencia">Estrategias para prevenir la obsolescencia</a>
+<a href="../4-6/index.html#obsolescencia-del-hardware-y-del-software">Obsolescencia del hardware y del software</a>
+</div>
+</div>
+<!-- 4.7 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../4-7/index.html">4.7 El ecodiseño y las estrategias sostenibles</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 4.7" class="boton-desplegar" data-target="submenu-4-7" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-4-7">
+<a href="../4-7/index.html#concepto-y-objetivos-del-ecodiseno">Concepto y objetivos del ecodiseño</a>
+<a href="../4-7/index.html#principios-del-ecodiseno">Principios del ecodiseño</a>
+<a href="../4-7/index.html#beneficios-ambientales-economicos-y-sociales">Beneficios ambientales, económicos y sociales</a>
+<a href="../4-7/index.html#herramientas-de-analisis-y-evaluacion-ambiental">Herramientas de análisis y evaluación ambiental</a>
+<a href="../4-7/index.html#etapas-de-un-proyecto-de-ecodiseno">Etapas de un proyecto de ecodiseño</a>
+<a href="../4-7/index.html#aplicacion-del-ecodiseno-a-productos-y-servicios-tecnologicos">Aplicación del ecodiseño a productos y servicios tecnológicos</a>
+</div>
+</div>
+<!-- 4.8 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../4-8/index.html">4.8 Economía circular y ecodiseño aplicados al desarrollo web</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 4.8" class="boton-desplegar" data-target="submenu-4-8" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-4-8">
+<a href="../4-8/index.html#economia-circular-en-el-sector-informatico">Economía circular en el sector informático</a>
+<a href="../4-8/index.html#ciclo-de-vida-de-los-servicios-digitales">Ciclo de vida de los servicios digitales</a>
+<a href="../4-8/index.html#procesos-de-desarrollo-y-produccion-de-aplicaciones-web">Procesos de desarrollo y producción de aplicaciones web</a>
+<a href="../4-8/index.html#principios-de-ecodiseno-aplicados-al-software">Principios de ecodiseño aplicados al software</a>
+<a href="../4-8/index.html#criterios-de-sostenibilidad-en-cada-fase-del-desarrollo">Criterios de sostenibilidad en cada fase del desarrollo</a>
+<a href="../4-8/index.html#evaluacion-y-mejora-de-productos-y-servicios-digitales">Evaluación y mejora de productos y servicios digitales</a>
+</div>
+</div>
+<a class="enlace-apartado-simple" href="../actividades/index.html">📝 Actividades de la UT4</a>
+</div>
+</div>
+<!-- RESTO DE UNIDADES -->
+<a class="sidebar-ut-cerrada" href="../../ut5/index.html">
+<span>
+      UT5 - Sostenibilidad aplicada al sector informático
+    </span>
+<span>›</span>
+</a>
+<a class="sidebar-ut-cerrada" href="../../ut6/index.html">
+<span>
+      UT6 - Plan de sostenibilidad de una empresa
+    </span>
+<span>›</span>
+</a>
+</aside>
+<!-- ==========================================
+         ZONA CENTRAL
+    ========================================== -->
+<main class="contenido-ut"><div class="migas"><a aria-label="Volver a la página principal" class="miga-inicio" href="../../../index.html">🏠</a><span class="miga-separador">›</span><a class="miga-modulo" href="../../index.html">SASP</a><span class="miga-separador">›</span><a class="miga-modulo" href="../index.html">UT4</a><span class="miga-separador">›</span><span class="miga-actual">4.2</span></div><h1>4.2 Modelos de producción y consumo</h1><section class="apartado-ut"><p>Los modelos de producción y consumo determinan cómo una sociedad obtiene recursos, fabrica productos, presta servicios y gestiona residuos. Desde la Revolución Industrial predomina la economía lineal, que ha favorecido el crecimiento económico, pero también el agotamiento de recursos y la contaminación.</p><h2>🔑 Conceptos clave</h2><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Concepto</th><th>Definición</th></tr></thead><tbody><tr><td>Economía lineal</td><td>Extraer, producir, distribuir, consumir y desechar.</td></tr><tr><td>Producción en masa</td><td>Fabricación de grandes cantidades mediante procesos estandarizados.</td></tr><tr><td>Consumismo</td><td>Adquisición excesiva o irreflexiva.</td></tr><tr><td>Consumo responsable</td><td>Considera necesidades reales e impactos ambientales, sociales y económicos.</td></tr><tr><td>Economía de la funcionalidad</td><td>Prioriza la utilidad frente a la posesión.</td></tr><tr><td>Huella ecológica</td><td>Superficie biológicamente productiva necesaria para sostener el consumo.</td></tr><tr><td>Huella de carbono</td><td>Emisiones de gases de efecto invernadero asociadas a una actividad.</td></tr></tbody></table></div><h2 id="concepto-y-caracteristicas-de-la-economia-lineal">Concepto y características de la economía lineal</h2><p>La economía lineal extrae recursos para fabricar productos que terminan convirtiéndose en residuos. Se consolidó con la Revolución Industrial y la producción en masa.</p><figure style="margin:1.5rem auto;text-align:center;max-width:760px"><p><strong>Modelo de economía lineal</strong></p><svg role="img" style="width:100%;height:auto" viewbox="0 0 750 245" xmlns="http://www.w3.org/2000/svg"><rect fill="#98774c" height="155" rx="12" width="132" x="8" y="15"></rect><path d="M-22 20 L-4 -20 L23 20 Z M-13 0 L-4 9 L5 -3 M10 1 L19 -8 L34 20" fill="none" stroke="white" stroke-linejoin="round" stroke-width="3" transform="translate(74 78)"></path><text fill="white" font-size="19" font-weight="bold" text-anchor="middle" x="74" y="149">Extraer</text><text fill="currentColor" font-size="22" font-weight="normal" text-anchor="middle" x="149" y="100">→</text><rect fill="#7355a0" height="155" rx="12" width="132" x="158" y="15"></rect><path d="M-25 23 V-15 L-7 -4 V-15 L12 -4 V-25 H27 V23 Z M-16 9 H-9 M0 9 H7 M16 9 H23" fill="none" stroke="white" stroke-linejoin="round" stroke-width="3" transform="translate(224 78)"></path><text fill="white" font-size="19" font-weight="bold" text-anchor="middle" x="224" y="149">Producir</text><text fill="currentColor" font-size="22" font-weight="normal" text-anchor="middle" x="299" y="100">→</text><rect fill="#3979a5" height="155" rx="12" width="132" x="308" y="15"></rect><path d="M-30 15 V-20 H7 V15 Z M7 -12 H20 L32 1 V15 H7 M-22 15 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 M14 15 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" fill="none" stroke="white" stroke-linejoin="round" stroke-width="3" transform="translate(374 78)"></path><text fill="white" font-size="19" font-weight="bold" text-anchor="middle" x="374" y="149">Distribuir</text><text fill="currentColor" font-size="22" font-weight="normal" text-anchor="middle" x="449" y="100">→</text><rect fill="#318d79" height="155" rx="12" width="132" x="458" y="15"></rect><path d="M-30 -22 H-20 L-10 10 H23 L34 -12 H-17 M-8 22 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M15 22 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" fill="none" stroke="white" stroke-linejoin="round" stroke-width="3" transform="translate(524 78)"></path><text fill="white" font-size="19" font-weight="bold" text-anchor="middle" x="524" y="149">Consumir</text><text fill="currentColor" font-size="22" font-weight="normal" text-anchor="middle" x="599" y="100">→</text><rect fill="#b45c4c" height="155" rx="12" width="132" x="608" y="15"></rect><path d="M-28 -18 H28 M-20 -18 L-15 25 H15 L20 -18 M-10 -18 V-29 H10 V-18 M-7 -8 V15 M7 -8 V15" fill="none" stroke="white" stroke-linejoin="round" stroke-width="3" transform="translate(674 78)"></path><text fill="white" font-size="19" font-weight="bold" text-anchor="middle" x="674" y="149">Desechar</text><path d="M74 185 V198 H674 V185" fill="none" opacity=".6" stroke="currentColor"></path><text fill="currentColor" font-size="24" font-weight="bold" text-anchor="middle" x="374" y="230">Producir → Usar → Tirar</text></svg><figcaption style="font-size:.85rem">En el modelo lineal, los recursos siguen un recorrido que finaliza con la generación de residuos.</figcaption></figure><h3>Principales características</h3><ul><li>Extracción intensiva y dependencia de materias primas.</li><li>Producción en grandes cantidades y elevado consumo energético.</li><li>Renovación frecuente de productos.</li><li>Escaso aprovechamiento de materiales al final de su vida útil.</li><li>Generación de residuos.</li></ul><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Ventajas</th><th>Limitaciones</th></tr></thead><tbody><tr><td>Producción en grandes cantidades</td><td>Suministro continuo de materias primas</td></tr><tr><td>Menores costes unitarios potenciales</td><td>Agotamiento de recursos</td></tr><tr><td>Acceso a numerosos productos</td><td>Generación de residuos</td></tr><tr><td>Crecimiento económico</td><td>Presión sobre ecosistemas</td></tr><tr><td>Estandarización</td><td>Sustitución prematura</td></tr></tbody></table></div><div class="caja caja-importante"><span class="caja-titulo">📌 Importante</span><p>La producción en masa no es necesariamente incompatible con la sostenibilidad. El problema surge cuando depende de la extracción continua y no previene ni recupera residuos.</p></div><div class="caja caja-ejemplo"><span class="caja-titulo">💻 Ejemplo DAW — Renovación de dispositivos</span><p>Una empresa sustituye sus móviles cada dos años sin evaluar su estado. Esta política aumenta la demanda de materiales y los residuos electrónicos. Una alternativa consiste en evaluar su reparación, actualización y reutilización.</p></div><h2 id="etapas-del-modelo-de-produccion-lineal">Etapas del modelo de producción lineal</h2><p>En cada etapa se consumen recursos y pueden producirse impactos ambientales.</p><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Etapa</th><th>Ejemplo: ordenador portátil</th><th>Impacto potencial</th></tr></thead><tbody><tr><td>Extracción</td><td>Litio, cobre y aluminio</td><td>Agotamiento y alteración de ecosistemas</td></tr><tr><td>Producción</td><td>Fabricación y montaje</td><td>Consumo de energía, agua y materiales</td></tr><tr><td>Distribución</td><td>Transporte y comercialización</td><td>Emisiones y embalajes</td></tr><tr><td>Consumo</td><td>Utilización del equipo</td><td>Consumo eléctrico</td></tr><tr><td>Desecho</td><td>Retirada del equipo</td><td>RAEE y pérdida de materiales</td></tr></tbody></table></div><div class="caja caja-atencion"><span class="caja-titulo">⚠️ Atención</span><p>El impacto no se limita al uso. La fabricación, transporte y tratamiento final también cuentan. En 4.5 estudiaremos el ACV.</p></div><h2 id="el-consumismo-causas-y-consecuencias">El consumismo: causas y consecuencias</h2><p>El consumo satisface necesidades; el consumismo supone adquirir bienes y servicios de forma excesiva o irreflexiva.</p><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Consumo</th><th>Consumismo</th></tr></thead><tbody><tr><td>Necesidades reales</td><td>Compras innecesarias</td></tr><tr><td>Utilidad</td><td>Novedad</td></tr><tr><td>Aprovechar vida útil</td><td>Renovación frecuente</td></tr><tr><td>Considerar recursos</td><td>Mayor demanda de recursos</td></tr></tbody></table></div><h3>Causas del consumismo</h3><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Causa</th><th>Descripción y ejemplo</th></tr></thead><tbody><tr><td>Marketing y publicidad</td><td>Estimulan el deseo: lanzamiento de móviles.</td></tr><tr><td>Reconocimiento social</td><td>Prestigio asociado a una marca.</td></tr><tr><td>Satisfacción emocional</td><td>Comprar accesorios innecesarios.</td></tr><tr><td>Baja calidad</td><td>Periféricos poco duraderos.</td></tr><tr><td>Productos de un solo uso</td><td>Pilas desechables cuando existen alternativas.</td></tr><tr><td>Nuevas necesidades</td><td>Sustituir un ordenador funcional por otro ligeramente mejor.</td></tr><tr><td>Obsolescencia programada</td><td>Limitar deliberadamente la vida útil; se estudiará en 4.6.</td></tr></tbody></table></div><h3>Consecuencias</h3><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Ambientales</th><th>Económicas</th><th>Sociales</th></tr></thead><tbody><tr><td>Agotamiento, residuos, contaminación, pérdida de biodiversidad y emisiones.</td><td>Gastos innecesarios, dependencia de materias primas, endeudamiento y sustitución prematura.</td><td>Desigualdad, presión social, insatisfacción y riesgos laborales en cadenas productivas.</td></tr></tbody></table></div><figure style="margin:1.5rem auto;text-align:center;max-width:760px"><p><strong>El círculo del consumismo</strong></p><svg role="img" style="width:100%;height:auto" viewbox="0 0 600 425" xmlns="http://www.w3.org/2000/svg"><defs><marker id="flecha-consumo" markerheight="5" markerwidth="5" orient="auto" refx="4" refy="2.5"><path d="M0 0 L5 2.5 L0 5" fill="#b8872c"></path></marker></defs><path d="M341.4630726402012 96.0546380506589 A145 145 0 0 1 419.33209780608445 152.62979644799282" fill="none" marker-end="url(#flecha-consumo)" stroke="#b8872c" stroke-width="5"></path><circle cx="300.0" cy="90.0" fill="#b8872c" r="28"></circle><text fill="white" font-size="22" font-weight="bold" text-anchor="middle" x="300.0" y="97.0">1</text><path d="M444.9576859757346 231.49724728815804 A145 145 0 0 1 415.2143650331881 323.03777649395334" fill="none" marker-end="url(#flecha-consumo)" stroke="#b8872c" stroke-width="5"></path><circle cx="437.90319486279725" cy="190.19253581563262" fill="#b8872c" r="28"></circle><text fill="white" font-size="22" font-weight="bold" text-anchor="middle" x="437.90319486279725" y="197.19253581563262">2</text><path d="M348.1257042233368 371.7805417192369 A145 145 0 0 1 251.87429577666322 371.7805417192369" fill="none" marker-end="url(#flecha-consumo)" stroke="#b8872c" stroke-width="5"></path><circle cx="385.2288615824086" cy="352.3074641843674" fill="#b8872c" r="28"></circle><text fill="white" font-size="22" font-weight="bold" text-anchor="middle" x="385.2288615824086" y="359.3074641843674">3</text><path d="M184.7856349668119 323.03777649395334 A145 145 0 0 1 155.0423140242654 231.49724728815806" fill="none" marker-end="url(#flecha-consumo)" stroke="#b8872c" stroke-width="5"></path><circle cx="214.77113841759143" cy="352.3074641843674" fill="#b8872c" r="28"></circle><text fill="white" font-size="22" font-weight="bold" text-anchor="middle" x="214.77113841759143" y="359.3074641843674">4</text><path d="M180.66790219391555 152.62979644799285 A145 145 0 0 1 258.5369273597988 96.05463805065892" fill="none" marker-end="url(#flecha-consumo)" stroke="#b8872c" stroke-width="5"></path><circle cx="162.09680513720272" cy="190.19253581563265" fill="#b8872c" r="28"></circle><text fill="white" font-size="22" font-weight="bold" text-anchor="middle" x="162.09680513720272" y="197.19253581563265">5</text><text fill="currentColor" font-size="16" font-weight="normal" text-anchor="middle" x="300" y="35">Publicidad y novedades</text><text fill="currentColor" font-size="16" font-weight="normal" text-anchor="middle" x="300" y="55">Estímulo del consumo</text><text fill="currentColor" font-size="16" font-weight="normal" text-anchor="middle" x="510" y="145">Deseo de adquirir</text><text fill="currentColor" font-size="16" font-weight="normal" text-anchor="middle" x="465" y="400">Compra del producto</text><text fill="currentColor" font-size="16" font-weight="normal" text-anchor="middle" x="135" y="400">Satisfacción temporal</text><text fill="currentColor" font-size="16" font-weight="normal" text-anchor="middle" x="90" y="145">Nueva necesidad</text><text fill="currentColor" font-size="23" font-weight="bold" text-anchor="middle" x="300" y="230">Consumismo</text><text fill="currentColor" font-size="16" font-weight="normal" text-anchor="middle" x="300" y="255">Renovación continua</text></svg><figcaption style="font-size:.85rem">La satisfacción temporal puede dar paso al deseo de adquirir nuevos productos.</figcaption></figure><div class="caja caja-ejemplo"><span class="caja-titulo">💻 Ejemplo DAW — ¿Necesidad real o consumismo?</span><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Característica</th><th>Actual</th><th>Nuevo</th></tr></thead><tbody><tr><td>RAM</td><td>16 GB</td><td>32 GB</td></tr><tr><td>SSD</td><td>512 GB</td><td>1 TB</td></tr><tr><td>Procesador</td><td>Adecuado</td><td>Más potente</td></tr><tr><td>Estado</td><td>Funcional</td><td>Nuevo</td></tr><tr><td>Compatibilidad y seguridad</td><td>Adecuadas</td><td>Adecuadas</td></tr></tbody></table></div><p>Si el equipo actual satisface las necesidades profesionales, sustituirlo solo por la novedad puede ser consumismo. Si cambian las necesidades, la sustitución puede estar justificada.</p></div><div class="caja caja-importante"><span class="caja-titulo">📌 Importante</span><p>Consumir responsablemente no significa renunciar a todos los productos nuevos, sino justificar su adquisición.</p></div><h2 id="consumo-responsable-y-economia-de-la-funcionalidad">Consumo responsable y economía de la funcionalidad</h2><p>El consumo responsable considera las consecuencias ambientales, económicas y sociales de nuestras decisiones.</p><h3>Principios del consumo responsable</h3><figure style="margin:1.5rem auto;text-align:center;max-width:760px"><p><strong>Antes de comprar, reflexiona</strong></p><svg role="img" style="width:100%;height:auto" viewbox="0 0 600 535" xmlns="http://www.w3.org/2000/svg"><defs><marker id="flecha-decision" markerheight="6" markerwidth="6" orient="auto" refx="5" refy="3"><path d="M0 0 L6 3 L0 6" fill="currentColor"></path></marker></defs><path d="M300 65 V90" fill="none" marker-end="url(#flecha-decision)" stroke="currentColor" stroke-width="2"></path><path d="M190 135 H95 V190" fill="none" marker-end="url(#flecha-decision)" stroke="currentColor" stroke-width="2"></path><path d="M300 180 V215" fill="none" marker-end="url(#flecha-decision)" stroke="currentColor" stroke-width="2"></path><path d="M410 260 H505 V315" fill="none" marker-end="url(#flecha-decision)" stroke="currentColor" stroke-width="2"></path><path d="M300 305 V370" fill="none" marker-end="url(#flecha-decision)" stroke="currentColor" stroke-width="2"></path><path d="M300 430 V470" fill="none" marker-end="url(#flecha-decision)" stroke="currentColor" stroke-width="2"></path><rect fill="#32834b" height="50" rx="9" width="220" x="190" y="15"></rect><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="300.0" y="45.0">Necesito un producto</text><path d="M300 90 L410 135 L300 180 L190 135 Z" fill="#dcede2" stroke="#32834b" stroke-width="2"></path><text fill="#225c38" font-size="15" font-weight="bold" text-anchor="middle" x="300" y="132">¿Es realmente</text><text fill="#225c38" font-size="15" font-weight="bold" text-anchor="middle" x="300" y="150">necesario?</text><rect fill="#32834b" height="65" rx="9" width="170" x="10" y="190"></rect><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="95.0" y="218.0">Evitar la compra</text><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="95.0" y="237.0">innecesaria</text><path d="M300 215 L410 260 L300 305 L190 260 Z" fill="#dcede2" stroke="#32834b" stroke-width="2"></path><text fill="#225c38" font-size="15" font-weight="bold" text-anchor="middle" x="300" y="257">¿Existe una</text><text fill="#225c38" font-size="15" font-weight="bold" text-anchor="middle" x="300" y="275">alternativa?</text><rect fill="#32834b" height="90" rx="9" width="170" x="420" y="315"></rect><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="505.0" y="346.0">Valorar reparar,</text><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="505.0" y="365.0">reutilizar, alquilar</text><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="505.0" y="384.0">o compartir</text><rect fill="#3979a5" height="60" rx="9" width="220" x="190" y="370"></rect><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="300.0" y="395.5">Comparar durabilidad,</text><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="300.0" y="414.5">eficiencia y reparación</text><rect fill="#32834b" height="50" rx="9" width="220" x="190" y="470"></rect><text fill="white" font-size="15" font-weight="bold" text-anchor="middle" x="300.0" y="500.0">Compra responsable</text><text fill="currentColor" font-size="15" font-weight="normal" text-anchor="middle" x="145" y="125">No</text><text fill="currentColor" font-size="15" font-weight="normal" text-anchor="middle" x="320" y="200">Sí</text><text fill="currentColor" font-size="15" font-weight="normal" text-anchor="middle" x="455" y="250">Sí</text><text fill="currentColor" font-size="15" font-weight="normal" text-anchor="middle" x="320" y="340">No</text></svg><figcaption style="font-size:.85rem">Proceso simplificado para tomar decisiones de consumo responsable.</figcaption></figure><ul><li>Evitar compras innecesarias.</li><li>Aprovechar la vida útil.</li><li>Priorizar productos duraderos, reparables y eficientes.</li><li>Valorar equipos reacondicionados.</li><li>Reducir productos de un solo uso.</li><li>Compartir o alquilar cuando resulte adecuado.</li><li>Gestionar correctamente los residuos.</li></ul><h3>Economía de la funcionalidad</h3><p>Prioriza el acceso a la utilidad de un producto o servicio frente a su posesión. Puede incentivar la durabilidad cuando el proveedor se responsabiliza del mantenimiento y recuperación.</p><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Propiedad</th><th>Funcionalidad</th></tr></thead><tbody><tr><td>Comprar vehículo</td><td>Movilidad compartida</td></tr><tr><td>Comprar herramienta</td><td>Alquilarla</td></tr><tr><td>Comprar impresora</td><td>Servicio de impresión y mantenimiento</td></tr><tr><td>Comprar equipos</td><td>Alquiler, mantenimiento y recuperación</td></tr><tr><td>Servidores propios</td><td>Infraestructura bajo demanda</td></tr></tbody></table></div><div class="caja caja-ejemplo"><span class="caja-titulo">💻 Ejemplo DAW — Infraestructura como servicio (IaaS)</span><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Aspecto</th><th>Servidores propios</th><th>IaaS</th></tr></thead><tbody><tr><td>Adquisición</td><td>Compra física</td><td>Contratación de recursos</td></tr><tr><td>Propiedad</td><td>Empresa</td><td>Proveedor</td></tr><tr><td>Mantenimiento físico</td><td>Empresa</td><td>Proveedor</td></tr><tr><td>Capacidad</td><td>Equipos adquiridos</td><td>Ajustable a la contratación</td></tr><tr><td>Fin de vida</td><td>Empresa</td><td>Proveedor</td></tr></tbody></table></div><p>Compartir infraestructura puede evitar equipos innecesarios.</p></div><div class="caja caja-atencion"><span class="caja-titulo">⚠️ Atención</span><p>Contratar servicios no garantiza sostenibilidad. Hay que valorar consumo, utilización, eficiencia, procedencia de electricidad y gestión final de equipos.</p></div><h2 id="huella-ecologica-y-huella-de-carbono">Huella ecológica y huella de carbono</h2><h3>Huella ecológica</h3><p>Estima la superficie biológicamente productiva necesaria para proporcionar los recursos consumidos y absorber determinados residuos. Se expresa en hectáreas globales (gha). Influyen la alimentación, energía, transporte, bienes y ocupación del suelo.</p><h3>Huella de carbono</h3><p>Cuantifica emisiones directas e indirectas de gases de efecto invernadero, en kg o toneladas de CO₂e. Influyen electricidad, combustibles, transporte, fabricación y tratamiento de residuos.</p><h3>Diferencias entre ambas huellas</h3><figure style="margin:1.5rem auto;text-align:center;max-width:760px"><p><strong>Comparación de indicadores</strong></p><svg role="img" style="width:100%;height:auto" viewbox="0 0 600 235" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="225" opacity=".25" rx="10" stroke="currentColor" width="290" x="5" y="5"></rect><g fill="#32834b" transform="translate(95 10)"><ellipse cx="57" cy="73" rx="25" ry="43" transform="rotate(18 57 73)"></ellipse><ellipse cx="32" cy="24" rx="11" ry="14"></ellipse><circle cx="53" cy="16" r="9"></circle><circle cx="70" cy="18" r="7.5"></circle><circle cx="84" cy="26" r="6"></circle><circle cx="94" cy="38" r="5"></circle><path d="M41 78 Q53 47 77 57 Q77 84 41 78 Z M43 81 L69 64" fill="none" stroke="white" stroke-width="2.5"></path></g><text fill="currentColor" font-size="16" font-weight="bold" text-anchor="middle" x="150" y="145">Huella ecológica</text><text fill="currentColor" font-size="12" font-weight="normal" text-anchor="middle" x="150" y="168">Demanda sobre la capacidad biológica.</text><text fill="#32834b" font-size="20" font-weight="bold" text-anchor="middle" x="150" y="195">gha</text><text fill="currentColor" font-size="12" font-weight="normal" text-anchor="middle" x="150" y="215">Hectáreas globales</text><rect fill="none" height="225" opacity=".25" rx="10" stroke="currentColor" width="290" x="305" y="5"></rect><g fill="#64748b" transform="translate(395 10)"><ellipse cx="57" cy="73" rx="25" ry="43" transform="rotate(18 57 73)"></ellipse><ellipse cx="32" cy="24" rx="11" ry="14"></ellipse><circle cx="53" cy="16" r="9"></circle><circle cx="70" cy="18" r="7.5"></circle><circle cx="84" cy="26" r="6"></circle><circle cx="94" cy="38" r="5"></circle><text fill="white" font-size="17" font-weight="bold" text-anchor="middle" x="58" y="79">CO₂e</text></g><text fill="currentColor" font-size="16" font-weight="bold" text-anchor="middle" x="450" y="145">Huella de carbono</text><text fill="currentColor" font-size="12" font-weight="normal" text-anchor="middle" x="450" y="168">Emisiones de gases de efecto invernadero.</text><text fill="#64748b" font-size="20" font-weight="bold" text-anchor="middle" x="450" y="195">kg CO₂e</text><text fill="currentColor" font-size="12" font-weight="normal" text-anchor="middle" x="450" y="215">Dióxido de carbono equivalente</text></svg><figcaption style="font-size:.85rem"></figcaption></figure><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Aspecto</th><th>Huella ecológica</th><th>Huella de carbono</th></tr></thead><tbody><tr><td>Qué mide</td><td>Demanda sobre la biocapacidad</td><td>Emisiones de GEI</td></tr><tr><td>Unidad</td><td>gha</td><td>kg o toneladas de CO₂e</td></tr><tr><td>Finalidad</td><td>Presión sobre la biocapacidad</td><td>Contribución al cambio climático</td></tr><tr><td>Aplicación</td><td>Personas, poblaciones y organizaciones</td><td>Productos, servicios y actividades</td></tr></tbody></table></div><div class="caja caja-importante"><span class="caja-titulo">📌 Importante</span><p>No son indicadores equivalentes. La huella ecológica tampoco recoge todos los impactos, como la toxicidad.</p></div><div class="caja caja-ejemplo"><span class="caja-titulo">💻 Ejemplo DAW — Cálculo simplificado de emisiones</span><p>Una empresa consume 800 kWh mensuales y utiliza un factor hipotético de 0,20 kg CO₂e/kWh.</p><p><strong>Emisiones = consumo × factor de emisión</strong></p><p>Antes: 800 × 0,20 = 160 kg CO₂e. Después: 600 × 0,20 = 120 kg CO₂e.</p><p>Reducción: (160 − 120) / 160 × 100 = 25 %. Se evitan 40 kg CO₂e mensuales.</p><div style="background:#89939f;color:white;padding:.5rem;border-radius:5px">Antes: 160 kg CO₂e</div><div style="background:#32834b;color:white;padding:.5rem;border-radius:5px;width:75%;box-sizing:border-box;margin-top:.5rem">Después: 120 kg CO₂e</div><p>La reducción coincide con la del consumo porque el factor permanece constante.</p></div><div class="caja caja-atencion"><span class="caja-titulo">⚠️ Atención</span><p>El factor es hipotético y solo se consideran las emisiones asociadas al consumo eléctrico, no la huella completa.</p></div><h2>📋 Resumen</h2><ul><li>La economía lineal se basa en extraer, producir, distribuir, consumir y desechar.</li><li>Todas las etapas pueden generar impactos.</li><li>El consumismo favorece compras excesivas y renovación prematura.</li><li>El consumo responsable considera necesidades e impactos.</li><li>La economía de la funcionalidad prioriza la utilidad.</li><li>Las huellas ecológica y de carbono son indicadores distintos.</li><li>El sector informático puede mejorar sus decisiones de adquisición, uso y mantenimiento.</li></ul><div class="actividad-reflexion"><h3>💭 Piensa</h3><p>Una empresa de desarrollo web renueva sus 20 ordenadores cada tres años. Una evaluación técnica ofrece estos resultados:</p><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Estado</th><th>Número</th></tr></thead><tbody><tr><td>Funcionales y adecuados</td><td>12</td></tr><tr><td>Necesitan ampliar RAM</td><td>5</td></tr><tr><td>No cumplen requisitos técnicos y de seguridad</td><td>3</td></tr></tbody></table></div><p>La dirección valora un alquiler con mantenimiento, reparación y recuperación de equipos.</p><ol><li>¿Qué características lineales presenta la política actual?</li><li>¿Sustituir los 20 equipos favorecería el consumismo?</li><li>¿Qué decisión adoptarías para cada grupo?</li><li>¿Por qué el alquiler se relaciona con la economía de la funcionalidad?</li><li>¿Qué información necesitas para comparar su sostenibilidad?</li></ol><details class="solucion-desplegable"><summary>Ver una posible solución</summary><div class="contenido-solucion"><p><strong>1.</strong> Adquisición continua y retirada prematura, con mayor demanda de recursos y residuos.</p><p><strong>2.</strong> Sí, podría favorecerlo: 12 equipos funcionan y cinco son actualizables.</p><p><strong>3.</strong> Mantener los 12, ampliar RAM y comprobar los cinco, evaluar reparación o sustitución justificada de los tres restantes. Reutilizar de forma segura o gestionar como RAEE.</p><p><strong>4.</strong> Se accede a la utilidad sin adquirir la propiedad; el proveedor puede tener incentivos para prolongar la vida útil.</p><p><strong>5.</strong> Durabilidad, frecuencia de renovación, energía, mantenimiento, transporte, destino final, costes y requisitos técnicos. Sin estos datos no puede garantizarse que alquilar sea más sostenible.</p></div></details></div></section><nav class="navegacion-paginas"><a class="nav-pagina nav-anterior" href="../4-1/index.html"><span class="nav-etiqueta">Anterior</span><strong>‹ 4.1 Introducción</strong></a><a class="nav-pagina nav-siguiente" href="../4-3/index.html"><span class="nav-etiqueta">Siguiente</span><strong>4.3 La economía circular y la regla de las 7R ›</strong></a></nav></main>
+<!-- ==========================================
+         COLUMNA DERECHA
+    ========================================== -->
+<aside class="indice-derecho"><h2>Contenidos del apartado</h2><ul><li><a href="#concepto-y-caracteristicas-de-la-economia-lineal">Concepto y características de la economía lineal</a></li><li><a href="#etapas-del-modelo-de-produccion-lineal">Etapas del modelo de producción lineal</a></li><li><a href="#el-consumismo-causas-y-consecuencias">El consumismo: causas y consecuencias</a></li><li><a href="#consumo-responsable-y-economia-de-la-funcionalidad">Consumo responsable y economía de la funcionalidad</a></li><li><a href="#huella-ecologica-y-huella-de-carbono">Huella ecológica y huella de carbono</a></li></ul></aside>
+</div>
+<!-- ==========================================
+       FOOTER
+  ========================================== -->
+<footer class="footer">
+<p>
+
+      Material elaborado por
+
+      <strong>Eva Ballestero Cubeles</strong>
+
+      · Licencia
+
+      <span class="licencia">
+        CC BY-NC-SA 4.0
+      </span>
+<a aria-label="Licencia Creative Commons BY-NC-SA 4.0" class="enlace-licencia" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener noreferrer" target="_blank">
+<img alt="Licencia Creative Commons BY-NC-SA 4.0" class="icono-licencia" src="../../../img/licencias/cc-by-nc-sa.png"/>
+</a>
+</p>
+</footer>
+<!-- ==========================================
+       JAVASCRIPT
+  ========================================== -->
+<script src="../../../js/modulos.js"></script>
+<script>
+
+    /* ==========================================
+       MENÚ SUPERIOR DE MÓDULOS
+    ========================================== */
+
+    const menuModulos =
+      document.getElementById("menuModulos");
+
+    const botonTema =
+      document.getElementById("botonTema");
+
+    const modulosActivos =
+      modulos.filter(modulo => modulo.activo === true);
+
+    modulosActivos.forEach(modulo => {
+
+      const enlace =
+        document.createElement("a");
+
+      enlace.href =
+        `../../../${modulo.carpeta}/index.html`;
+
+      enlace.textContent =
+        modulo.siglas;
+
+      enlace.title =
+        modulo.nombre;
+
+      if (modulo.siglas === "SASP") {
+        enlace.style.color =
+          "var(--verde-principal)";
+      }
+
+      menuModulos.appendChild(enlace);
+
+    });
+
+
+    /* ==========================================
+       MODO CLARO / OSCURO
+    ========================================== */
+
+    const temaGuardado =
+      localStorage.getItem("tema");
+
+    if (temaGuardado === "oscuro") {
+
+      document.body.classList.add("modo-oscuro");
+
+      botonTema.textContent = "🌙";
+
+    }
+
+    botonTema.addEventListener("click", () => {
+
+      document.body.classList.toggle("modo-oscuro");
+
+      const estaOscuro =
+        document.body.classList.contains("modo-oscuro");
+
+      botonTema.textContent =
+        estaOscuro ? "🌙" : "☀️";
+
+      localStorage.setItem(
+        "tema",
+        estaOscuro ? "oscuro" : "claro"
+      );
+
+    });
+    /* ==========================================
+   MENÚ LATERAL DESPLEGABLE
+========================================== */
+
+const botonesDesplegar =
+  document.querySelectorAll(".boton-desplegar");
+
+function abrirSubmenu(boton, submenu) {
+  submenu.classList.add("submenu-abierto");
+  boton.textContent = "⌄";
+  boton.setAttribute("aria-expanded", "true");
+}
+
+function cerrarSubmenu(boton, submenu) {
+  submenu.classList.remove("submenu-abierto");
+  boton.textContent = "›";
+  boton.setAttribute("aria-expanded", "false");
+}
+
+/* ESTADO INICIAL */
+
+botonesDesplegar.forEach((boton) => {
+
+  const idSubmenu =
+    boton.getAttribute("data-target");
+
+  const submenu =
+    document.getElementById(idSubmenu);
+
+  if (!submenu) {
+    return;
+  }
+
+  /* UT3 permanece abierta */
+  if (idSubmenu === "submenu-ut4") {
+    abrirSubmenu(boton, submenu);
+    return;
+  }
+
+  /* Apartados 3.1 a 3.7 */
+  if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
+
+    const clave =
+      "sasp-" + idSubmenu;
+
+    const estadoManual =
+      localStorage.getItem(clave);
+
+    if (estadoManual === "abierto") {
+      abrirSubmenu(boton, submenu);
+      return;
+    }
+
+    const numeroApartado =
+      idSubmenu.replace("submenu-", "");
+
+    const ruta =
+      window.location.pathname;
+
+    const esPaginaPropia =
+      ruta.includes("/ut4/" + numeroApartado + "/");
+
+    if (esPaginaPropia) {
+      abrirSubmenu(boton, submenu);
+    } else {
+      cerrarSubmenu(boton, submenu);
+    }
+  }
+});
+
+/* CLIC EN LAS FLECHAS */
+
+botonesDesplegar.forEach((boton) => {
+
+  boton.addEventListener("click", () => {
+
+    const idSubmenu =
+      boton.getAttribute("data-target");
+
+    const submenu =
+      document.getElementById(idSubmenu);
+
+    if (!submenu) {
+      return;
+    }
+
+    const estaAbierto =
+      submenu.classList.contains("submenu-abierto");
+
+    if (idSubmenu === "submenu-ut4") {
+      estaAbierto
+        ? cerrarSubmenu(boton, submenu)
+        : abrirSubmenu(boton, submenu);
+      return;
+    }
+
+    if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
+
+      const clave =
+        "sasp-" + idSubmenu;
+
+      if (estaAbierto) {
+        cerrarSubmenu(boton, submenu);
+        localStorage.removeItem(clave);
+      } else {
+        abrirSubmenu(boton, submenu);
+        localStorage.setItem(clave, "abierto");
+      }
+    }
+  });
+});
+
+  </script>
+</body>
+</html>
