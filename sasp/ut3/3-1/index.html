@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="3.1 - Sostenibilidad en el desempeño profesional y personal."
+  >
+
+  <title>3.1 - Sostenibilidad en el desempeño profesional y personal</title>
+
+  <link rel="icon" type="image/png" href="../../../img/favicon.png?v=5">
+  <link rel="stylesheet" href="../../../css/estilos.css">
+
+  <style>
+
+    /* ==========================================
+       ESTRUCTURA DE LA UT
+    ========================================== */
+
+    .pagina-ut {
+      display: grid;
+      grid-template-columns: 280px 1fr 260px;
+      min-height: calc(100vh - 68px);
+    }
+
+
+    /* ==========================================
+       COLUMNA IZQUIERDA
+    ========================================== */
+
+    .sidebar {
+      border-right: 1px solid var(--borde);
+      background-color: var(--fondo-pagina);
+
+      padding: 12px 10px 30px;
+
+      position: sticky;
+      top: 68px;
+
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+
+    .sidebar-modulo {
+      display: block;
+      margin-bottom: 8px;
+      padding: 8px 14px;
+      color: #626873;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+      border-radius: 6px;
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .sidebar-modulo:hover {
+      color: var(--verde-principal);
+      background-color: #f3f4f6;
+    }
+
+    body.modo-oscuro .sidebar-modulo:hover {
+      background-color: #273244;
+    }
+
+    .sidebar-ut {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+
+      background-color: #f1f1f1;
+      border-radius: 5px;
+
+      color: var(--verde-principal);
+
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .sidebar-ut-activa {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flecha-ut-abierta {
+      flex-shrink: 0;
+      font-size: 22px;
+      color: #777;
+    }
+
+    .sidebar-ut-cerrada {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      color: #626873;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.35;
+      border-radius: 6px;
+      transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+    }
+
+    .sidebar-ut-cerrada:hover {
+      background-color: #f3f4f6;
+      color: var(--verde-principal);
+    }
+
+    body.modo-oscuro .sidebar-ut-cerrada:hover {
+      background-color: #273244;
+    }
+
+    body.modo-oscuro .sidebar-ut {
+      background-color: #273244;
+      color: #5ed28a;
+    }
+
+    .lista-apartados {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .enlace-apartado {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+
+      padding: 11px 14px;
+
+      color: #626873;
+
+      text-decoration: none;
+
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+
+      border-radius: 6px;
+
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .enlace-apartado:hover {
+      background-color: #f3f4f6;
+      color: var(--verde-principal);
+    }
+
+    body.modo-oscuro .enlace-apartado:hover {
+      background-color: #273244;
+    }
+
+    .flecha-apartado {
+      flex-shrink: 0;
+
+      color: #8b8b8b;
+
+      font-size: 22px;
+    }
+    /* ==========================================
+   MENÚ LATERAL DESPLEGABLE
+========================================== */
+
+.menu-desplegable {
+  width: 100%;
+}
+
+
+/* Cabecera de una UT o de un apartado */
+
+.menu-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  width: 100%;
+
+  border-radius: 6px;
+}
+
+
+/* UT en la que estamos actualmente */
+
+.menu-cabecera-activa {
+  background-color: #f1f1f1;
+}
+
+.menu-cabecera-activa > .menu-titulo {
+  color: var(--verde-principal);
+}
+
+
+/* Texto/enlace de la UT o apartado */
+
+.menu-titulo {
+  flex: 1;
+
+  display: block;
+
+  padding: 11px 8px 11px 14px;
+
+  color: #626873;
+
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+
+  text-decoration: none;
+}
+
+.menu-titulo:hover {
+  color: var(--verde-principal);
+}
+
+
+/* Botón de la flecha */
+
+.boton-desplegar {
+  width: 36px;
+  height: 36px;
+
+  margin-right: 5px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #777;
+
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.boton-desplegar:hover {
+  background-color: #e5e7eb;
+  color: var(--verde-principal);
+}
+
+
+/* ==========================================
+   CONTENIDO DESPLEGABLE
+========================================== */
+
+.submenu {
+  display: none;
+}
+
+.submenu.submenu-abierto {
+  display: block;
+}
+
+
+/* ==========================================
+   APARTADOS DE UNA UT
+========================================== */
+
+.menu-apartado {
+  margin-left: 14px;
+}
+
+.menu-apartado .menu-titulo {
+  padding-top: 9px;
+  padding-bottom: 9px;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* Apartados que NO tienen subapartados */
+
+.enlace-apartado-simple {
+  display: block;
+
+  margin-left: 14px;
+  padding: 10px 14px;
+
+  color: #626873;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-decoration: none;
+
+  border-radius: 6px;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.enlace-apartado-simple:hover {
+  background-color: #f3f4f6;
+  color: var(--verde-principal);
+}
+
+
+/* ==========================================
+   SUBAPARTADOS DE LOS APARTADOS
+========================================== */
+
+.submenu-apartados {
+  margin: 2px 0 5px 28px;
+
+  border-left: 2px solid #e0e3e7;
+}
+
+.submenu-apartados a {
+  display: block;
+
+  padding: 7px 10px;
+
+  color: #777d87;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+
+  text-decoration: none;
+}
+
+.submenu-apartados a:hover {
+  color: var(--verde-principal);
+}
+
+
+/* ==========================================
+   MODO OSCURO DEL MENÚ
+========================================== */
+
+body.modo-oscuro .menu-cabecera-activa {
+  background-color: #273244;
+}
+
+body.modo-oscuro .boton-desplegar:hover {
+  background-color: #334155;
+}
+
+body.modo-oscuro .enlace-apartado-simple:hover {
+  background-color: #273244;
+}
+
+body.modo-oscuro .submenu-apartados {
+  border-left-color: #3a4659;
+}
+
+
+    /* ==========================================
+       ZONA CENTRAL
+    ========================================== */
+
+    .contenido-ut {
+      padding: 28px 34px 70px;
+
+      max-width: 1150px;
+      width: 100%;
+    }
+
+    .migas {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 30px;
+
+      font-size: 14px;
+    }
+
+    .miga-inicio {
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .miga-separador {
+      color: #999;
+      font-size: 22px;
+    }
+
+    .miga-modulo {
+      color: var(--texto-secundario);
+      text-decoration: none;
+    }
+
+    .miga-modulo:hover {
+      color: var(--verde-principal);
+    }
+
+    .miga-actual {
+      padding: 8px 14px;
+
+      background-color: #f3f3f3;
+      border-radius: 24px;
+
+      color: var(--verde-principal);
+    }
+
+    body.modo-oscuro .miga-actual {
+      background-color: #273244;
+    }
+
+    .contenido-ut h1 {
+      margin: 0 0 30px;
+
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.12;
+    }
+
+    .introduccion-ut {
+      max-width: 980px;
+
+      font-size: 19px;
+      line-height: 1.75;
+    }
+
+    .introduccion-ut p {
+      margin: 0 0 20px;
+    }
+    /* ==========================================
+     CONTENIDO DE LOS APARTADOS
+    ========================================== */
+
+    .apartado-ut {
+      margin-top: 55px;
+      scroll-margin-top: 95px;
+    }
+
+    .apartado-ut h2 {
+      margin: 0 0 24px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+
+    .apartado-ut h3 {
+      margin: 34px 0 16px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .apartado-ut p {
+      margin: 0 0 18px;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .apartado-ut ul {
+      margin: 16px 0 24px;
+      padding-left: 28px;
+    }
+
+    .apartado-ut li {
+      margin-bottom: 10px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+
+    /* ==========================================
+     CAJAS DE LOS APUNTES
+    ========================================== */
+
+    .caja {
+      margin: 28px 0;
+      padding: 18px 20px;
+      border-left: 5px solid;
+      border-radius: 8px;
+      line-height: 1.65;
+    }
+
+    .caja p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .caja-titulo {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .caja-importante {
+      background-color: #eef8f1;
+      border-left-color: #2f9e5b;
+    }
+
+    .caja-atencion {
+      background-color: #fff7e8;
+      border-left-color: #e09b27;
+    }
+
+    .caja-ejemplo {
+      background-color: #eef5ff;
+      border-left-color: #3f7acb;
+    }
+
+    .caja-curiosidad {
+      background-color: #f7f1ff;
+      border-left-color: #8b5cc7;
+    }
+
+    body.modo-oscuro .caja-importante {
+      background-color: #20372a;
+    }
+
+    body.modo-oscuro .caja-atencion {
+      background-color: #3b3020;
+    }
+
+    body.modo-oscuro .caja-ejemplo {
+      background-color: #23344a;
+    }
+
+    body.modo-oscuro .caja-curiosidad {
+      background-color: #332944;
+    }
+
+
+    /* ==========================================
+      TABLAS
+    ========================================== */
+
+    .tabla-responsive {
+      width: 100%;
+      margin: 28px 0;
+      overflow-x: auto;
+    }
+
+    .tabla-apuntes {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    .tabla-apuntes th,
+    .tabla-apuntes td {
+      padding: 14px 16px;
+      border: 1px solid var(--borde);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .tabla-apuntes th {
+      background-color: #f1f3f5;
+      font-weight: 700;
+    }
+
+    body.modo-oscuro .tabla-apuntes th {
+      background-color: #273244;
+    }
+
+
+    /* ==========================================
+     ESQUEMA VISUAL
+    ========================================== */
+
+    .esquema-sostenibilidad {
+      max-width: 520px;
+      margin: 30px auto;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .esquema-caja {
+      padding: 16px 20px;
+      background-color: var(--fondo-tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .esquema-flecha {
+      margin: 8px 0;
+      color: var(--verde-principal);
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .esquema-texto {
+      margin: 0 0 8px;
+      color: var(--texto-secundario);
+      font-size: 15px;
+    }
+
+
+    /* ==========================================
+     ACTIVIDAD DE REFLEXIÓN
+    ========================================== */
+
+    .actividad-reflexion {
+      margin: 32px 0;
+      padding: 22px 24px;
+      background-color: #f7f8fa;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+    }
+
+    .actividad-reflexion h3 {
+      margin: 0 0 12px;
+      color: var(--verde-principal);
+      font-size: 20px;
+    }
+
+    .actividad-reflexion p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    body.modo-oscuro .actividad-reflexion {
+      background-color: #232d3d;
+    }
+    /* ==========================================
+   SOLUCIÓN DESPLEGABLE
+========================================== */
+
+.solucion-desplegable {
+  margin-top: 20px;
+}
+
+.solucion-desplegable summary {
+  display: inline-block;
+
+  padding: 10px 16px;
+
+  background-color: #eef8f1;
+
+  border: 1px solid #b9dfc6;
+  border-radius: 7px;
+
+  color: var(--verde-principal);
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.solucion-desplegable summary:hover {
+  background-color: #e2f3e7;
+}
+
+.contenido-solucion {
+  margin-top: 16px;
+
+  padding: 18px 20px;
+
+  background-color: var(--fondo-pagina);
+
+  border-left: 4px solid var(--verde-principal);
+  border-radius: 6px;
+}
+
+.contenido-solucion p {
+  margin: 0 0 12px;
+
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.contenido-solucion p:last-child {
+  margin-bottom: 0;
+}
+
+body.modo-oscuro .solucion-desplegable summary {
+  background-color: #20372a;
+  border-color: #315d40;
+}
+
+
+    /* ==========================================
+       COLUMNA DERECHA
+    ========================================== */
+
+    .indice-derecho {
+      padding: 28px 22px 100px;
+
+      border-left: 1px solid var(--borde);
+
+      position: sticky;
+      top: 68px;
+
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .indice-derecho h2 {
+      margin: 8px 0 20px;
+
+      font-size: 17px;
+      color: #555b65;
+    }
+
+    body.modo-oscuro .indice-derecho h2 {
+      color: #d1d5db;
+    }
+
+    .indice-derecho ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .indice-derecho li {
+      margin-bottom: 12px;
+    }
+
+    .indice-derecho a {
+      color: var(--texto-secundario);
+
+      text-decoration: none;
+
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .indice-derecho a:hover {
+      color: var(--verde-principal);
+    }
+
+
+    /* ==========================================
+       NAVEGACIÓN ANTERIOR / SIGUIENTE
+    ========================================== */
+
+    .navegacion-paginas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+
+      margin-top: 50px;
+    }
+
+    .nav-pagina {
+      min-height: 100px;
+      padding: 18px 20px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+
+      text-decoration: none;
+
+      background-color: var(--fondo-tarjeta);
+    }
+
+    .nav-anterior {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .nav-siguiente {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .nav-etiqueta {
+      margin-bottom: 5px;
+
+      color: var(--texto-secundario);
+
+      font-size: 14px;
+    }
+
+    .nav-pagina strong {
+      color: var(--verde-principal);
+
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .nav-pagina:hover {
+      border-color: var(--verde-principal);
+    }
+
+
+    /* ==========================================
+       RESPONSIVE
+    ========================================== */
+
+    @media (max-width: 1100px) {
+
+      .pagina-ut {
+        grid-template-columns: 250px 1fr;
+      }
+
+      .indice-derecho {
+        display: none;
+      }
+
+    }
+
+    @media (max-width: 760px) {
+
+      .pagina-ut {
+        display: block;
+      }
+
+      .sidebar {
+        position: static;
+
+        width: 100%;
+        height: auto;
+
+        border-right: 0;
+        border-bottom: 1px solid var(--borde);
+      }
+
+      .contenido-ut {
+        padding: 28px 20px 60px;
+      }
+
+      .contenido-ut h1 {
+        font-size: 36px;
+      }
+
+      .navegacion-paginas {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-siguiente {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+  <!-- ==========================================
+       BARRA SUPERIOR
+  ========================================== -->
+
+  <header class="navbar">
+
+    <a class="inicio" href="../../../index.html">
+
+      <img
+        src="../../../img/profesora-castana.png?v=2"
+        alt=""
+        class="icono-profesora"
+      >
+
+      <span>Inicio</span>
+
+    </a>
+
+    <nav
+      id="menuModulos"
+      class="menu-modulos"
+      aria-label="Módulos formativos"
+    ></nav>
+
+    <button
+      id="botonTema"
+      class="boton-tema"
+      type="button"
+      aria-label="Cambiar entre modo claro y oscuro"
+      title="Cambiar tema"
+    >
+      ☀️
+    </button>
+
+  </header>
+
+
+  <!-- ==========================================
+       ESTRUCTURA PRINCIPAL
+  ========================================== -->
+
+  <div class="pagina-ut">
+
+
+    <!-- ==========================================
+         COLUMNA IZQUIERDA
+    ========================================== -->
+
+<aside class="sidebar">
+<!-- VOLVER AL MÓDULO -->
+<a class="sidebar-modulo" href="../../index.html">
+    Sostenibilidad aplicada al sistema productivo
+  </a>
+<!-- ==========================================
+       UT1
+  ========================================== -->
+<a class="sidebar-ut-cerrada" href="../../ut1/index.html">
+<span>
+      UT1 - Sostenibilidad, desarrollo sostenible y criterios ASG
+    </span>
+<span>›</span>
+</a>
+<!-- UT2 -->
+<a class="sidebar-ut-cerrada" href="../../ut2/index.html">
+<span>UT2 - Retos ambientales y sociales</span><span>›</span>
+</a>
+<!-- UT3 -->
+<div class="menu-desplegable">
+<div class="menu-cabecera menu-cabecera-activa">
+<a class="menu-titulo" href="../index.html">UT3 - Sostenibilidad en el desempeño profesional y personal</a>
+<button aria-expanded="true" aria-label="Mostrar u ocultar los apartados de la UT3" class="boton-desplegar" data-target="submenu-ut3" type="button">⌄</button>
+</div>
+<div class="submenu submenu-abierto" id="submenu-ut3">
+<!-- 3.1 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="index.html">3.1 Sostenibilidad en el desempeño profesional y personal</a>
+<button aria-expanded="true" aria-label="Mostrar u ocultar los subapartados del 3.1" class="boton-desplegar" data-target="submenu-3-1" type="button">⌄</button>
+</div>
+<div class="submenu submenu-apartados submenu-abierto" id="submenu-3-1">
+<a href="#desempeno-sostenible">¿Qué es el desempeño sostenible?</a>
+<a href="#desempeno-profesional">Sostenibilidad en el desempeño profesional</a>
+<a href="#desempeno-personal">Sostenibilidad en el desempeño personal</a>
+<a href="#responsabilidad">Responsabilidad individual y profesional</a>
+</div>
+</div>
+<!-- 3.2 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../3-2/index.html">3.2 Los ODS en los sectores productivos</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 3.2" class="boton-desplegar" data-target="submenu-3-2" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-3-2">
+<a href="../3-2/index.html#ods-actividad-economica">Relación entre los ODS y la actividad económica</a>
+<a href="../3-2/index.html#sector-primario">Sector primario</a>
+<a href="../3-2/index.html#sector-secundario">Sector secundario</a>
+<a href="../3-2/index.html#sector-terciario">Sector terciario</a>
+<a href="../3-2/index.html#sector-cuaternario">Sector cuaternario</a>
+</div>
+</div>
+<!-- 3.3 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../3-3/index.html">3.3 Los ODS en el sector tecnológico y el desarrollo web</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 3.3" class="boton-desplegar" data-target="submenu-3-3" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-3-3">
+<a href="../3-3/index.html#sector-tecnologico">El sector tecnológico y su contribución a los ODS</a>
+<a href="../3-3/index.html#ods-daw">Principales ODS relacionados con DAW</a>
+<a href="../3-3/index.html#ods-servicios-digitales">Aplicación de los ODS a los servicios digitales</a>
+<a href="../3-3/index.html#ods-proyecto-tecnologico">Identificación de los ODS relevantes en un proyecto tecnológico</a>
+</div>
+</div>
+<!-- 3.4 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../3-4/index.html">3.4 Riesgos y oportunidades asociados a los ODS</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 3.4" class="boton-desplegar" data-target="submenu-3-4" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-3-4">
+<a href="../3-4/index.html#riesgos-ods">Riesgos asociados a los ODS</a>
+<a href="../3-4/index.html#identificacion-riesgos">Identificación de riesgos en la actividad profesional</a>
+<a href="../3-4/index.html#oportunidades-ods">Oportunidades asociadas a los ODS</a>
+<a href="../3-4/index.html#riesgos-oportunidades-tecnologia">Riesgos y oportunidades en el sector tecnológico</a>
+</div>
+</div>
+<!-- 3.5 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../3-5/index.html">3.5 Acciones sostenibles en el entorno profesional</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 3.5" class="boton-desplegar" data-target="submenu-3-5" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-3-5">
+<a href="../3-5/index.html#energia-recursos">Uso responsable de la energía y los recursos</a>
+<a href="../3-5/index.html#consumo-residuos">Consumo responsable y gestión de residuos</a>
+<a href="../3-5/index.html#buenas-practicas-web">Buenas prácticas en el desarrollo de aplicaciones web</a>
+<a href="../3-5/index.html#bienestar-igualdad-inclusion">Bienestar laboral, igualdad e inclusión</a>
+<a href="../3-5/index.html#formacion-responsabilidad">Formación y responsabilidad ambiental</a>
+<a href="../3-5/index.html#educacion-regulacion-sensibilizacion">Educación, regulación y sensibilización</a>
+</div>
+</div>
+<!-- 3.6 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../3-6/index.html">3.6 Prácticas sostenibles en el entorno personal</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 3.6" class="boton-desplegar" data-target="submenu-3-6" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-3-6">
+<a href="../3-6/index.html#consumo-responsable">Consumo responsable</a>
+<a href="../3-6/index.html#ahorro-energia-agua">Ahorro de energía y agua</a>
+<a href="../3-6/index.html#residuos-movilidad">Reducción de residuos y movilidad sostenible</a>
+<a href="../3-6/index.html#habitos-digitales">Hábitos digitales responsables</a>
+<a href="../3-6/index.html#huella-ecologica">Huella ecológica</a>
+</div>
+</div>
+<!-- 3.7 -->
+<div class="menu-desplegable menu-apartado">
+<div class="menu-cabecera">
+<a class="menu-titulo" href="../3-7/index.html">3.7 Aplicación de criterios de sostenibilidad en la toma de decisiones</a>
+<button aria-expanded="false" aria-label="Mostrar u ocultar los subapartados del 3.7" class="boton-desplegar" data-target="submenu-3-7" type="button">›</button>
+</div>
+<div class="submenu submenu-apartados" id="submenu-3-7">
+<a href="../3-7/index.html#identificacion-situacion">Identificación de la situación o problema</a>
+<a href="../3-7/index.html#seleccion-ods">Selección de los ODS relevantes</a>
+<a href="../3-7/index.html#analisis-riesgos-oportunidades">Análisis de riesgos y oportunidades</a>
+<a href="../3-7/index.html#valoracion-alternativas">Valoración de alternativas</a>
+<a href="../3-7/index.html#acciones-sostenibles">Selección de acciones sostenibles</a>
+<a href="../3-7/index.html#seguimiento-resultados">Seguimiento de los resultados</a>
+</div>
+</div>
+<a class="enlace-apartado-simple" href="../actividades/index.html">📝 Actividades de la UT3</a>
+</div>
+</div>
+<!-- RESTO DE UNIDADES -->
+<a class="sidebar-ut-cerrada" href="../../ut4/index.html">
+<span>
+      UT4 - Economía circular, ciclo de vida y ecodiseño
+    </span>
+<span>›</span>
+</a>
+<a class="sidebar-ut-cerrada" href="../../ut5/index.html">
+<span>
+      UT5 - Sostenibilidad aplicada al sector informático
+    </span>
+<span>›</span>
+</a>
+<a class="sidebar-ut-cerrada" href="../../ut6/index.html">
+<span>
+      UT6 - Plan de sostenibilidad de una empresa
+    </span>
+<span>›</span>
+</a>
+</aside>
+
+
+    <!-- ==========================================
+         ZONA CENTRAL
+    ========================================== -->
+
+    <main class="contenido-ut">
+  <div class="migas">
+    <a class="miga-inicio" href="../../../index.html" aria-label="Volver a la página principal">🏠</a>
+    <span class="miga-separador">›</span><a class="miga-modulo" href="../../index.html">SASP</a>
+    <span class="miga-separador">›</span><a class="miga-modulo" href="../index.html">UT3</a>
+    <span class="miga-separador">›</span><span class="miga-actual">3.1</span>
+  </div>
+
+  <h1>3.1 Sostenibilidad en el desempeño profesional y personal</h1>
+<section class="apartado-ut">
+<p>En las unidades anteriores hemos estudiado qué es la sostenibilidad, cuáles son los principales retos ambientales y sociales a los que se enfrenta la sociedad y qué medidas pueden adoptarse para reducir sus impactos.</p>
+<p>En esta unidad vamos a dar un paso más: aprenderemos a <strong>incorporar criterios de sostenibilidad en nuestras decisiones y actuaciones</strong>, tanto en el ámbito profesional como en el personal.</p>
+<p>Las actividades que realizamos diariamente, los recursos que utilizamos, los productos que consumimos y las decisiones que tomamos pueden generar consecuencias ambientales, sociales y económicas.</p>
+<div class="caja caja-importante"><span class="caja-titulo">📌 Importante</span><p>La sostenibilidad no es únicamente una responsabilidad de las administraciones públicas o de las grandes empresas. Todas las personas pueden contribuir al desarrollo sostenible mediante sus decisiones y actuaciones cotidianas y profesionales.</p>
+</div>
+<h2 id="desempeno-sostenible">¿Qué es el desempeño sostenible?</h2>
+<p>El <strong>desempeño sostenible</strong> consiste en realizar nuestras actividades personales y profesionales de manera responsable, teniendo en cuenta sus consecuencias sobre el medioambiente, las personas y la economía.</p>
+<p>Para ello, es necesario adoptar un enfoque integral que considere las tres dimensiones de la sostenibilidad estudiadas en la UT1.</p>
+<div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Dimensión</th><th>Aplicación al desempeño sostenible</th></tr></thead><tbody><tr><td><strong>Ambiental</strong></td><td>Utilizar los recursos de forma responsable, reducir la contaminación y minimizar los impactos sobre el medioambiente.</td></tr><tr><td><strong>Social</strong></td><td>Favorecer el bienestar de las personas, la igualdad de oportunidades, la inclusión y unas condiciones de vida y trabajo adecuadas.</td></tr><tr><td><strong>Económica</strong></td><td>Utilizar los recursos de forma eficiente y favorecer actividades económicamente viables a largo plazo.</td></tr></tbody></table></div>
+<p>Aplicar criterios de sostenibilidad implica valorar estas tres dimensiones antes de tomar decisiones, buscando un equilibrio entre las necesidades actuales y sus consecuencias futuras.</p>
+<div class="caja caja-atencion"><span class="caja-titulo">⚠️ Atención</span><p>Una actuación no es necesariamente sostenible por el hecho de reducir su impacto ambiental. También deben tenerse en cuenta sus consecuencias sociales y económicas.</p>
+<p>Por ejemplo, una empresa que reduce su consumo energético, pero mantiene unas condiciones laborales inadecuadas, está mejorando su desempeño ambiental, aunque no está aplicando un enfoque integral de sostenibilidad.</p>
+</div>
+<h2 id="desempeno-profesional">Sostenibilidad en el desempeño profesional</h2>
+<p>La <strong>sostenibilidad en el desempeño profesional</strong> consiste en desarrollar las actividades laborales de manera responsable, procurando minimizar sus impactos ambientales negativos, favorecer la equidad social y contribuir a un desarrollo económico sostenible.</p>
+<p>Su aplicación implica incorporar criterios de sostenibilidad en las tareas habituales, los procesos de trabajo y la toma de decisiones profesionales.</p>
+<p>Algunas actuaciones que pueden contribuir a un desempeño profesional sostenible son:</p>
+<ul><li>utilizar de forma eficiente la energía y los recursos disponibles;</li><li>reducir la generación de residuos;</li><li>incorporar criterios de sostenibilidad en la adquisición de productos y servicios;</li><li>favorecer unas condiciones laborales seguras, saludables y equitativas;</li><li>participar en actividades de formación y sensibilización;</li><li>desarrollar productos y servicios que respondan a las necesidades de las personas;</li><li>y promover soluciones innovadoras que reduzcan los impactos negativos de la actividad profesional.</li></ul>
+<p>La aplicación de estas actuaciones puede contribuir tanto a la protección del medioambiente como al bienestar de las personas trabajadoras y a la viabilidad de las empresas a largo plazo.</p>
+<div class="caja caja-ejemplo"><span class="caja-titulo">💻 Ejemplo DAW</span><p>Un profesional del desarrollo de aplicaciones web puede incorporar criterios de sostenibilidad en diferentes decisiones de su actividad:</p>
+<div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Decisión profesional</th><th>Contribución a la sostenibilidad</th></tr></thead><tbody><tr><td>Optimizar las imágenes y otros recursos de una página web.</td><td>Reducir las necesidades de almacenamiento y transferencia de datos.</td></tr><tr><td>Diseñar interfaces accesibles.</td><td>Favorecer la inclusión y el acceso a los servicios digitales.</td></tr><tr><td>Reutilizar componentes de software cuando resulte adecuado.</td><td>Aprovechar recursos existentes y evitar duplicar esfuerzos de desarrollo.</td></tr><tr><td>Mantener y actualizar las aplicaciones.</td><td>Prolongar su vida útil y evitar sustituciones innecesarias.</td></tr><tr><td>Dimensionar correctamente la infraestructura tecnológica.</td><td>Utilizar de forma eficiente los recursos y reducir costes innecesarios.</td></tr></tbody></table></div>
+<p>Estas decisiones forman parte del trabajo habitual de un profesional informático y pueden contribuir a mejorar la sostenibilidad de los productos y servicios digitales.</p>
+</div>
+<h2 id="desempeno-personal">Sostenibilidad en el desempeño personal</h2>
+<p>La <strong>sostenibilidad en el desempeño personal</strong> consiste en desarrollar las actividades de nuestra vida cotidiana de manera responsable, teniendo en cuenta sus consecuencias sobre el medioambiente, nuestro bienestar y el de las demás personas.</p>
+<p>Esto implica adoptar hábitos que favorezcan el cuidado del entorno, la salud física y mental, el consumo responsable y unas relaciones sociales respetuosas.</p>
+<p>Algunas actuaciones relacionadas con el desempeño personal sostenible son:</p>
+<ul><li>realizar un consumo responsable de productos y servicios;</li><li>evitar el desperdicio de alimentos y otros recursos;</li><li>utilizar de forma eficiente el agua y la energía;</li><li>reducir, reutilizar y separar correctamente los residuos;</li><li>utilizar medios de transporte con menor impacto ambiental cuando sea posible;</li><li>cuidar la salud física y mental;</li><li>mantener relaciones sociales basadas en el respeto y la igualdad;</li><li>y participar en iniciativas que contribuyan a mejorar el entorno.</li></ul>
+<p>Muchas de estas actuaciones forman parte de nuestras decisiones cotidianas y no requieren necesariamente grandes inversiones ni cambios tecnológicos complejos.</p>
+<div class="caja caja-ejemplo"><span class="caja-titulo">💻 Ejemplo DAW</span><p>En nuestra vida personal también utilizamos numerosos productos y servicios tecnológicos. Podemos incorporar criterios de sostenibilidad mediante decisiones como:</p>
+<ul><li>conservar un teléfono móvil mientras siga siendo funcional;</li><li>reparar o actualizar un ordenador antes de sustituirlo;</li><li>evitar consumos energéticos innecesarios;</li><li>valorar la necesidad real de adquirir nuevos dispositivos;</li><li>y entregar los equipos electrónicos que ya no pueden utilizarse en los puntos de recogida adecuados.</li></ul>
+<p>De esta manera, los conocimientos adquiridos durante nuestra formación profesional también pueden ayudarnos a adoptar hábitos personales más responsables.</p>
+</div>
+<h2 id="responsabilidad">Responsabilidad individual y profesional</h2>
+<p>La sostenibilidad requiere la participación de diferentes actores, tal como estudiamos en la UT2. Sin embargo, la necesidad de una actuación colectiva no elimina la <strong>responsabilidad individual</strong>.</p>
+<p>Cada persona puede contribuir al desarrollo sostenible mediante las decisiones que toma dentro de sus posibilidades y responsabilidades.</p>
+<p>En el ámbito profesional, esta responsabilidad implica tener en cuenta las consecuencias de nuestras actuaciones sobre la empresa, las personas usuarias de sus productos y servicios, la sociedad y el medioambiente.</p>
+<p>En el ámbito personal, supone adoptar hábitos responsables y valorar las consecuencias de nuestras decisiones cotidianas.</p>
+<div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Ámbito</th><th>Ejemplo de decisión</th><th>Posible contribución</th></tr></thead><tbody><tr><td>Personal</td><td>Reparar un teléfono móvil antes de sustituirlo.</td><td>Reducir el consumo de materias primas y la generación de residuos.</td></tr><tr><td>Profesional</td><td>Proponer la reutilización de equipos informáticos de la empresa.</td><td>Aprovechar los recursos existentes y reducir residuos y costes.</td></tr><tr><td>Personal</td><td>Utilizar el transporte público cuando sea viable.</td><td>Reducir los impactos asociados a los desplazamientos.</td></tr><tr><td>Profesional</td><td>Proponer reuniones en línea cuando no sea necesaria la presencialidad.</td><td>Evitar desplazamientos innecesarios.</td></tr><tr><td>Personal</td><td>Utilizar los servicios digitales de forma responsable y respetuosa.</td><td>Favorecer una convivencia digital adecuada.</td></tr><tr><td>Profesional</td><td>Desarrollar aplicaciones web accesibles.</td><td>Favorecer la igualdad de oportunidades y la inclusión digital.</td></tr></tbody></table></div>
+<p>Las actuaciones personales y profesionales pueden complementarse y reforzarse mutuamente, contribuyendo a incorporar la sostenibilidad como un criterio habitual en la toma de decisiones.</p>
+<div class="caja caja-importante"><span class="caja-titulo">📌 Importante</span><p>Actuar de forma sostenible no significa dejar de utilizar recursos, productos o servicios, sino <strong>utilizarlos de manera consciente, eficiente y responsable</strong>, valorando las necesidades reales y las consecuencias de nuestras decisiones.</p>
+</div>
+<div class="actividad-reflexion"><h3>💭 Piensa</h3><p>Una desarrolladora de aplicaciones web realiza las siguientes actuaciones:</p>
+<ul><li>Sustituye su teléfono móvil cada año, aunque continúa funcionando correctamente.</li><li>Optimiza las imágenes de las aplicaciones que desarrolla.</li><li>No comprueba la accesibilidad de las interfaces que diseña.</li><li>Utiliza el transporte público para acudir a su puesto de trabajo.</li><li>Propone reutilizar los ordenadores de la empresa que todavía funcionan.</li><li>Mantiene encendidos sus equipos informáticos cuando no necesita utilizarlos.</li></ul>
+<p><strong>Identifica qué actuaciones pertenecen al ámbito personal y cuáles al profesional. Indica cuáles contribuyen a la sostenibilidad, cuáles deberían mejorarse y con qué dimensiones de la sostenibilidad están relacionadas.</strong></p>
+<details class="solucion-desplegable"><summary>Ver una posible solución</summary><div class="contenido-solucion"><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th>Actuación</th><th>Ámbito</th><th>Valoración</th><th>Dimensión</th></tr></thead><tbody><tr><td>Sustituir el móvil cada año.</td><td>Personal</td><td>Mejorable.</td><td>Ambiental y económica.</td></tr><tr><td>Optimizar las imágenes.</td><td>Profesional</td><td>Sostenible.</td><td>Ambiental y económica.</td></tr><tr><td>No comprobar la accesibilidad.</td><td>Profesional</td><td>Mejorable.</td><td>Social.</td></tr><tr><td>Utilizar el transporte público.</td><td>Personal</td><td>Sostenible.</td><td>Principalmente ambiental.</td></tr><tr><td>Proponer la reutilización de ordenadores.</td><td>Profesional</td><td>Sostenible.</td><td>Ambiental y económica.</td></tr><tr><td>Mantener equipos encendidos innecesariamente.</td><td>Personal o profesional.</td><td>Mejorable.</td><td>Ambiental y económica.</td></tr></tbody></table></div>
+<p>Algunas actuaciones pueden estar relacionadas con varias dimensiones de la sostenibilidad. Lo importante es identificar sus consecuencias y justificar adecuadamente la respuesta.</p>
+</div></details></div>
+</section>
+
+  <nav class="navegacion-paginas">
+    <a class="nav-pagina nav-anterior" href="../index.html">
+      <span class="nav-etiqueta">Anterior</span>
+      <strong>‹ UT3 - Sostenibilidad en el desempeño profesional y personal</strong>
+    </a>
+
+    <a class="nav-pagina nav-siguiente" href="../3-2/index.html">
+      <span class="nav-etiqueta">Siguiente</span>
+      <strong>3.2 Los ODS en los sectores productivos ›</strong>
+    </a>
+  </nav>
+</main>
+
+
+    <!-- ==========================================
+         COLUMNA DERECHA
+    ========================================== -->
+
+<aside class="indice-derecho"><h2>Contenidos del apartado</h2><ul><li><a href="#desempeno-sostenible">¿Qué es el desempeño sostenible?</a></li><li><a href="#desempeno-profesional">Sostenibilidad en el desempeño profesional</a></li><li><a href="#desempeno-personal">Sostenibilidad en el desempeño personal</a></li><li><a href="#responsabilidad">Responsabilidad individual y profesional</a></li></ul></aside>
+
+  </div>
+
+
+  <!-- ==========================================
+       FOOTER
+  ========================================== -->
+
+  <footer class="footer">
+
+    <p>
+
+      Material elaborado por
+
+      <strong>Eva Ballestero Cubeles</strong>
+
+      · Licencia
+
+      <span class="licencia">
+        CC BY-NC-SA 4.0
+      </span>
+
+      <a
+        class="enlace-licencia"
+        href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
+        target="_blank"
+        rel="license noopener noreferrer"
+        aria-label="Licencia Creative Commons BY-NC-SA 4.0"
+      >
+
+        <img
+          class="icono-licencia"
+          src="../../../img/licencias/cc-by-nc-sa.png"
+          alt="Licencia Creative Commons BY-NC-SA 4.0"
+        >
+
+      </a>
+
+    </p>
+
+  </footer>
+
+
+  <!-- ==========================================
+       JAVASCRIPT
+  ========================================== -->
+
+  <script src="../../../js/modulos.js"></script>
+
+  <script>
+
+    /* ==========================================
+       MENÚ SUPERIOR DE MÓDULOS
+    ========================================== */
+
+    const menuModulos =
+      document.getElementById("menuModulos");
+
+    const botonTema =
+      document.getElementById("botonTema");
+
+    const modulosActivos =
+      modulos.filter(modulo => modulo.activo === true);
+
+    modulosActivos.forEach(modulo => {
+
+      const enlace =
+        document.createElement("a");
+
+      enlace.href =
+        `../../../${modulo.carpeta}/index.html`;
+
+      enlace.textContent =
+        modulo.siglas;
+
+      enlace.title =
+        modulo.nombre;
+
+      if (modulo.siglas === "SASP") {
+        enlace.style.color =
+          "var(--verde-principal)";
+      }
+
+      menuModulos.appendChild(enlace);
+
+    });
+
+
+    /* ==========================================
+       MODO CLARO / OSCURO
+    ========================================== */
+
+    const temaGuardado =
+      localStorage.getItem("tema");
+
+    if (temaGuardado === "oscuro") {
+
+      document.body.classList.add("modo-oscuro");
+
+      botonTema.textContent = "🌙";
+
+    }
+
+    botonTema.addEventListener("click", () => {
+
+      document.body.classList.toggle("modo-oscuro");
+
+      const estaOscuro =
+        document.body.classList.contains("modo-oscuro");
+
+      botonTema.textContent =
+        estaOscuro ? "🌙" : "☀️";
+
+      localStorage.setItem(
+        "tema",
+        estaOscuro ? "oscuro" : "claro"
+      );
+
+    });
+    /* ==========================================
+   MENÚ LATERAL DESPLEGABLE
+========================================== */
+
+const botonesDesplegar =
+  document.querySelectorAll(".boton-desplegar");
+
+function abrirSubmenu(boton, submenu) {
+  submenu.classList.add("submenu-abierto");
+  boton.textContent = "⌄";
+  boton.setAttribute("aria-expanded", "true");
+}
+
+function cerrarSubmenu(boton, submenu) {
+  submenu.classList.remove("submenu-abierto");
+  boton.textContent = "›";
+  boton.setAttribute("aria-expanded", "false");
+}
+
+/* ESTADO INICIAL */
+
+botonesDesplegar.forEach((boton) => {
+
+  const idSubmenu =
+    boton.getAttribute("data-target");
+
+  const submenu =
+    document.getElementById(idSubmenu);
+
+  if (!submenu) {
+    return;
+  }
+
+  /* UT3 permanece abierta */
+  if (idSubmenu === "submenu-ut3") {
+    abrirSubmenu(boton, submenu);
+    return;
+  }
+
+  /* Apartados 3.1 a 3.7 */
+  if (/^submenu-3-[1-7]$/.test(idSubmenu)) {
+
+    const clave =
+      "sasp-" + idSubmenu;
+
+    const estadoManual =
+      localStorage.getItem(clave);
+
+    if (estadoManual === "abierto") {
+      abrirSubmenu(boton, submenu);
+      return;
+    }
+
+    const numeroApartado =
+      idSubmenu.replace("submenu-", "");
+
+    const ruta =
+      window.location.pathname;
+
+    const esPaginaPropia =
+      ruta.includes("/ut3/" + numeroApartado + "/");
+
+    if (esPaginaPropia) {
+      abrirSubmenu(boton, submenu);
+    } else {
+      cerrarSubmenu(boton, submenu);
+    }
+  }
+});
+
+/* CLIC EN LAS FLECHAS */
+
+botonesDesplegar.forEach((boton) => {
+
+  boton.addEventListener("click", () => {
+
+    const idSubmenu =
+      boton.getAttribute("data-target");
+
+    const submenu =
+      document.getElementById(idSubmenu);
+
+    if (!submenu) {
+      return;
+    }
+
+    const estaAbierto =
+      submenu.classList.contains("submenu-abierto");
+
+    if (idSubmenu === "submenu-ut3") {
+      estaAbierto
+        ? cerrarSubmenu(boton, submenu)
+        : abrirSubmenu(boton, submenu);
+      return;
+    }
+
+    if (/^submenu-3-[1-7]$/.test(idSubmenu)) {
+
+      const clave =
+        "sasp-" + idSubmenu;
+
+      if (estaAbierto) {
+        cerrarSubmenu(boton, submenu);
+        localStorage.removeItem(clave);
+      } else {
+        abrirSubmenu(boton, submenu);
+        localStorage.setItem(clave, "abierto");
+      }
+    }
+  });
+});
+
+  </script>
+
+</body>
+
+</html>
