@@ -1260,41 +1260,25 @@ botonesDesplegar.forEach((boton) => {
     return;
   }
 
-  /* UT3 permanece abierta */
+  /* UT4 permanece abierta */
   if (idSubmenu === "submenu-ut4") {
     abrirSubmenu(boton, submenu);
     return;
   }
 
-  /* Apartados 3.1 a 3.7 */
-  if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
+/* Apartados 4.1 a 4.8 */
+if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
 
-    const clave =
-      "sasp-" + idSubmenu;
+  const esPaginaPropia =
+    boton.closest(".menu-cabecera")
+      .classList.contains("menu-cabecera-activa");
 
-    const estadoManual =
-      localStorage.getItem(clave);
-
-    if (estadoManual === "abierto") {
-      abrirSubmenu(boton, submenu);
-      return;
-    }
-
-    const numeroApartado =
-      idSubmenu.replace("submenu-", "");
-
-    const ruta =
-      window.location.pathname;
-
-    const esPaginaPropia =
-      ruta.includes("/ut4/" + numeroApartado + "/");
-
-    if (esPaginaPropia) {
-      abrirSubmenu(boton, submenu);
-    } else {
-      cerrarSubmenu(boton, submenu);
-    }
+  if (esPaginaPropia) {
+    abrirSubmenu(boton, submenu);
+  } else {
+    cerrarSubmenu(boton, submenu);
   }
+}
 });
 
 /* CLIC EN LAS FLECHAS */
@@ -1323,19 +1307,14 @@ botonesDesplegar.forEach((boton) => {
       return;
     }
 
-    if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
+if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
 
-      const clave =
-        "sasp-" + idSubmenu;
-
-      if (estaAbierto) {
-        cerrarSubmenu(boton, submenu);
-        localStorage.removeItem(clave);
-      } else {
-        abrirSubmenu(boton, submenu);
-        localStorage.setItem(clave, "abierto");
-      }
-    }
+  if (estaAbierto) {
+    cerrarSubmenu(boton, submenu);
+  } else {
+    abrirSubmenu(boton, submenu);
+  }
+}
   });
 });
 
