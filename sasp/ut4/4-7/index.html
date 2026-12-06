@@ -1166,24 +1166,25 @@ botonesDesplegar.forEach((boton) => {
     return;
   }
 
-  /* UT3 permanece abierta */
+  /* UT4 permanece abierta */
   if (idSubmenu === "submenu-ut4") {
     abrirSubmenu(boton, submenu);
     return;
   }
 
-  /* Apartados 3.1 a 3.7 */
-  if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
+/* Apartados 4.1 a 4.8 */
+if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
 
-    const esPaginaPropia = boton.closest(".menu-cabecera")
+  const esPaginaPropia =
+    boton.closest(".menu-cabecera")
       .classList.contains("menu-cabecera-activa");
 
-    if (esPaginaPropia) {
-      abrirSubmenu(boton, submenu);
-    } else {
-      cerrarSubmenu(boton, submenu);
-    }
+  if (esPaginaPropia) {
+    abrirSubmenu(boton, submenu);
+  } else {
+    cerrarSubmenu(boton, submenu);
   }
+}
 });
 
 /* CLIC EN LAS FLECHAS */
