@@ -1175,25 +1175,8 @@ botonesDesplegar.forEach((boton) => {
   /* Apartados 3.1 a 3.7 */
   if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
 
-    const clave =
-      "sasp-" + idSubmenu;
-
-    const estadoManual =
-      localStorage.getItem(clave);
-
-    if (estadoManual === "abierto") {
-      abrirSubmenu(boton, submenu);
-      return;
-    }
-
-    const numeroApartado =
-      idSubmenu.replace("submenu-", "");
-
-    const ruta =
-      window.location.pathname;
-
-    const esPaginaPropia =
-      ruta.includes("/ut4/" + numeroApartado + "/");
+    const esPaginaPropia = boton.closest(".menu-cabecera")
+      .classList.contains("menu-cabecera-activa");
 
     if (esPaginaPropia) {
       abrirSubmenu(boton, submenu);
@@ -1231,15 +1214,10 @@ botonesDesplegar.forEach((boton) => {
 
     if (/^submenu-4-[1-8]$/.test(idSubmenu)) {
 
-      const clave =
-        "sasp-" + idSubmenu;
-
       if (estaAbierto) {
         cerrarSubmenu(boton, submenu);
-        localStorage.removeItem(clave);
       } else {
         abrirSubmenu(boton, submenu);
-        localStorage.setItem(clave, "abierto");
       }
     }
   });
