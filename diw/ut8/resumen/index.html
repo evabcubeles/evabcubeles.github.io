@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Resumen de la UT8 - Recursos gráficos e imágenes para la web." name="description"/>
+<title>Resumen UT8 - Recursos gráficos e imágenes para la web</title>
+<link href="../../../img/favicon.png?v=5" rel="icon" type="image/png"/>
+<link href="../../../css/estilos.css" rel="stylesheet"/>
+<style>
+
+    /* ==========================================
+       ESTRUCTURA GENERAL
+    ========================================== */
+
+    .pagina-ut {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr) 260px;
+      min-height: calc(100vh - 68px);
+    }
+
+    /* ==========================================
+       MENÚ LATERAL IZQUIERDO
+    ========================================== */
+
+    .sidebar {
+      border-right: 1px solid var(--borde);
+      background-color: var(--fondo-pagina);
+      padding: 12px 10px 30px;
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+
+    .sidebar-modulo {
+      display: block;
+      margin-bottom: 8px;
+      padding: 8px 14px;
+      color: #626873;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .sidebar-modulo:hover {
+      color: var(--verde-principal);
+      background-color: #f3f4f6;
+    }
+
+    .sidebar-ut-cerrada {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      color: #626873;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.35;
+      border-radius: 6px;
+    }
+
+    .sidebar-ut-cerrada:hover {
+      background-color: #f3f4f6;
+      color: var(--verde-principal);
+    }
+
+    .menu-desplegable {
+      width: 100%;
+    }
+
+    .menu-cabecera {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    .menu-cabecera-activa {
+      background-color: #f1f1f1;
+    }
+
+    .menu-cabecera-activa > .menu-titulo {
+      color: var(--verde-principal);
+    }
+
+    .menu-titulo {
+      flex: 1;
+      display: block;
+      padding: 11px 8px 11px 14px;
+      color: #626873;
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    .menu-titulo:hover {
+      color: var(--verde-principal);
+    }
+
+    .boton-desplegar {
+      width: 36px;
+      height: 36px;
+      margin-right: 5px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #777;
+      font-family: inherit;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .boton-desplegar:hover {
+      background-color: #e5e7eb;
+      color: var(--verde-principal);
+    }
+
+    .submenu {
+      display: none;
+    }
+
+    .submenu.submenu-abierto {
+      display: block;
+    }
+
+    .menu-apartado {
+      margin-left: 14px;
+    }
+
+    .menu-apartado .menu-titulo {
+      padding-top: 9px;
+      padding-bottom: 9px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .enlace-apartado-simple {
+      display: block;
+      margin-left: 14px;
+      padding: 10px 14px;
+      color: #626873;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .enlace-apartado-simple:hover {
+      background-color: #f3f4f6;
+      color: var(--verde-principal);
+    }
+
+    .submenu-apartados {
+      margin: 2px 0 5px 28px;
+      border-left: 2px solid #e0e3e7;
+    }
+
+    .submenu-apartados a {
+      display: block;
+      padding: 7px 10px;
+      color: #777d87;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .submenu-apartados a:hover {
+      color: var(--verde-principal);
+    }
+
+    body.modo-oscuro .menu-cabecera-activa {
+      background-color: #273244;
+    }
+
+    body.modo-oscuro .sidebar-modulo:hover,
+    body.modo-oscuro .sidebar-ut-cerrada:hover,
+    body.modo-oscuro .enlace-apartado-simple:hover {
+      background-color: #273244;
+    }
+
+    body.modo-oscuro .boton-desplegar:hover {
+      background-color: #334155;
+    }
+
+    body.modo-oscuro .submenu-apartados {
+      border-left-color: #3a4659;
+    }
+
+    /* ==========================================
+       ZONA CENTRAL
+    ========================================== */
+
+    .contenido-ut {
+      padding: 28px 34px 70px;
+      max-width: 1150px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .migas {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .miga-inicio {
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .miga-separador {
+      color: #999;
+      font-size: 22px;
+    }
+
+    .miga-modulo {
+      color: var(--texto-secundario);
+      text-decoration: none;
+    }
+
+    .miga-modulo:hover {
+      color: var(--verde-principal);
+    }
+
+    .miga-actual {
+      padding: 8px 14px;
+      background-color: #f3f3f3;
+      border-radius: 24px;
+      color: var(--verde-principal);
+    }
+
+    .contenido-ut h1 {
+      margin: 0 0 30px;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.12;
+    }
+
+    .introduccion-ut {
+      max-width: 980px;
+      font-size: 19px;
+      line-height: 1.75;
+    }
+
+    .introduccion-ut p {
+      margin: 0 0 20px;
+    }
+
+    .apartado-ut {
+      margin-top: 55px;
+      scroll-margin-top: 95px;
+    }
+
+    .apartado-ut h2 {
+      margin: 0 0 24px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+
+    .apartado-ut h3 {
+      margin: 30px 0 16px;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    .apartado-ut p {
+      margin: 0 0 18px;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .apartado-ut ul {
+      margin: 16px 0 24px;
+      padding-left: 28px;
+    }
+
+    .apartado-ut li {
+      margin-bottom: 10px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .apartado-ut code {
+      overflow-wrap: anywhere;
+    }
+
+    /* ==========================================
+       CAJAS DIDÁCTICAS
+    ========================================== */
+
+    .caja {
+      margin: 28px 0;
+      padding: 18px 20px;
+      border-left: 5px solid;
+      border-radius: 8px;
+      line-height: 1.65;
+    }
+
+    .caja p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .caja p + p {
+      margin-top: 12px;
+    }
+
+    .caja-titulo {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .caja-importante {
+      background-color: #eef8f1;
+      border-left-color: #2f9e5b;
+    }
+
+    .caja-atencion {
+      background-color: #fff7e8;
+      border-left-color: #e09b27;
+    }
+
+    .caja-ejemplo {
+      background-color: #eef5ff;
+      border-left-color: #3f7acb;
+    }
+
+    body.modo-oscuro .caja-importante {
+      background-color: #20372a;
+    }
+
+    body.modo-oscuro .caja-atencion {
+      background-color: #3b3020;
+    }
+
+    body.modo-oscuro .caja-ejemplo {
+      background-color: #23344a;
+    }
+
+    body.modo-oscuro .miga-actual {
+      background-color: #273244;
+    }
+
+    /* ==========================================
+       TABLAS
+    ========================================== */
+
+    .tabla-responsive {
+      width: 100%;
+      margin: 28px 0;
+      overflow-x: auto;
+    }
+
+    .tabla-apuntes {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    .tabla-apuntes th,
+    .tabla-apuntes td {
+      padding: 14px 16px;
+      border: 1px solid var(--borde);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .tabla-apuntes th {
+      background-color: #f1f3f5;
+      font-weight: 700;
+    }
+
+    body.modo-oscuro .tabla-apuntes th {
+      background-color: #273244;
+    }
+
+    /* ==========================================
+       MAPA VISUAL DEL RESUMEN
+    ========================================== */
+
+    .mapa-resumen {
+      margin: 28px 0;
+      padding: 22px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background-color: var(--fondo-tarjeta);
+    }
+
+    .mapa-nodo {
+      padding: 17px;
+      border: 2px solid var(--verde-principal);
+      border-radius: 9px;
+      text-align: center;
+      background-color: var(--fondo-pagina);
+    }
+
+    .mapa-nodo strong,
+    .mapa-nodo span {
+      display: block;
+    }
+
+    .mapa-nodo span {
+      margin-top: 8px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--texto-secundario);
+    }
+
+    .mapa-principal {
+      max-width: 720px;
+      margin: 0 auto;
+      font-weight: 800;
+    }
+
+    .mapa-flecha {
+      margin: 8px 0;
+      text-align: center;
+      color: var(--verde-principal);
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .mapa-columnas {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* ==========================================
+       TARJETAS DEL RESUMEN
+    ========================================== */
+
+    .rejilla-resumen {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .tarjeta-resumen {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      background-color: var(--fondo-tarjeta);
+    }
+
+    .tarjeta-resumen > span {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+
+    .tarjeta-resumen > strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .tarjeta-resumen p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .lista-claves {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .lista-claves > div {
+      min-width: 0;
+      padding: 16px 18px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background-color: var(--fondo-tarjeta);
+    }
+
+    .lista-claves strong,
+    .lista-claves span {
+      display: block;
+    }
+
+    .lista-claves strong {
+      margin-bottom: 6px;
+      color: var(--verde-principal);
+    }
+
+    .lista-claves span {
+      line-height: 1.5;
+    }
+
+    .resumen-final ul {
+      margin: 12px 0 0;
+      padding-left: 24px;
+    }
+
+    .resumen-final li {
+      margin-bottom: 10px;
+    }
+
+    /* ==========================================
+       DEMOSTRACIONES VISUALES
+    ========================================== */
+
+    .demostracion {
+      margin: 26px 0;
+      padding: 20px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background-color: var(--fondo-tarjeta);
+    }
+
+    .demostracion > strong {
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .pieza {
+      padding: 14px 12px;
+      border: 1px solid #93cbaa;
+      border-radius: 7px;
+      background-color: #e4f3e9;
+      color: #254536;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .demo-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .demo-estructura {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-areas:
+        "cabecera cabecera"
+        "lateral principal"
+        "pie pie";
+      gap: 10px;
+    }
+
+    .demo-cabecera {
+      grid-area: cabecera;
+    }
+
+    .demo-lateral {
+      grid-area: lateral;
+      min-height: 100px;
+    }
+
+    .demo-principal {
+      grid-area: principal;
+      min-height: 100px;
+    }
+
+    .demo-pie {
+      grid-area: pie;
+    }
+
+    /* ==========================================
+       CÓDIGO DE REPASO
+    ========================================== */
+
+    .codigo-resumen {
+      margin: 22px 0;
+      padding: 18px 20px;
+      overflow-x: auto;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      background-color: var(--fondo-tarjeta);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .codigo-resumen code {
+      white-space: pre;
+      overflow-wrap: normal;
+    }
+
+    /* ==========================================
+       COLUMNA DERECHA
+    ========================================== */
+
+.indice-derecho {
+  padding: 28px 22px;
+  border-left: 1px solid var(--borde);
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 68px);
+}
+
+    .indice-derecho h2 {
+      margin: 8px 0 20px;
+      font-size: 17px;
+      color: #555b65;
+    }
+
+    .indice-derecho ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .indice-derecho li {
+      margin-bottom: 12px;
+    }
+
+    .indice-derecho a {
+      color: var(--texto-secundario);
+      text-decoration: none;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .indice-derecho a:hover {
+      color: var(--verde-principal);
+    }
+
+    body.modo-oscuro .indice-derecho h2 {
+      color: #d1d5db;
+    }
+
+    /* ==========================================
+       NAVEGACIÓN ANTERIOR / SIGUIENTE
+    ========================================== */
+
+    .navegacion-paginas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .nav-pagina {
+      min-height: 100px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      text-decoration: none;
+      background-color: var(--fondo-tarjeta);
+    }
+
+    .nav-anterior {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .nav-siguiente {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .nav-etiqueta {
+      margin-bottom: 5px;
+      color: var(--texto-secundario);
+      font-size: 14px;
+    }
+
+    .nav-pagina strong {
+      color: var(--verde-principal);
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .nav-pagina:hover {
+      border-color: var(--verde-principal);
+    }
+
+    /* ==========================================
+       RESPONSIVE
+    ========================================== */
+
+    @media (max-width: 1100px) {
+
+      .pagina-ut {
+        grid-template-columns: 250px minmax(0, 1fr);
+      }
+
+      .indice-derecho {
+        display: none;
+      }
+
+    }
+
+    @media (max-width: 900px) {
+
+      .mapa-columnas,
+      .rejilla-resumen {
+        grid-template-columns: 1fr;
+      }
+
+      .lista-claves {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    @media (max-width: 760px) {
+
+      .pagina-ut {
+        display: block;
+      }
+
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--borde);
+      }
+
+      .contenido-ut {
+        padding: 28px 20px 60px;
+      }
+
+      .contenido-ut h1 {
+        font-size: 36px;
+      }
+
+      .navegacion-paginas {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-siguiente {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .demo-estructura {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "cabecera"
+          "lateral"
+          "principal"
+          "pie";
+      }
+
+    }
+
+    @media (max-width: 560px) {
+
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .apartado-ut h2 {
+        font-size: 27px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+<!-- ==========================================
+       CABECERA GENERAL
+  ========================================== -->
+<header class="navbar">
+<a class="inicio" href="../../../index.html">
+<img alt="" class="icono-profesora" src="../../../img/profesora-castana.png?v=2"/>
+<span>Inicio</span>
+</a>
+<nav aria-label="Módulos formativos" class="menu-modulos" id="menuModulos"></nav>
+<button aria-label="Cambiar entre modo claro y oscuro" class="boton-tema" id="botonTema" title="Cambiar tema" type="button">☀️</button>
+</header>
+<div class="pagina-ut">
+<!-- ==========================================
+         MENÚ LATERAL IZQUIERDO
+    ========================================== -->
+<aside class="sidebar">
+<a class="sidebar-modulo" href="../../index.html">
+        Diseño de interfaces web
+      </a>
+<!-- UT1 -->
+<a class="sidebar-ut-cerrada" href="../../ut1/index.html">
+<span>UT1 - Fundamentos del diseño de interfaces web</span>
+<span>›</span>
+</a>
+<!-- UT2 -->
+<a class="sidebar-ut-cerrada" href="../../ut2/index.html">
+<span>UT2 - Color, tipografía, iconografía e identidad visual</span>
+<span>›</span>
+</a>
+<!-- UT3 -->
+<a class="sidebar-ut-cerrada" href="../../ut3/index.html">
+<span>UT3 - Planificación, arquitectura y prototipado de interfaces</span>
+<span>›</span>
+</a>
+<!-- UT4 -->
+<a class="sidebar-ut-cerrada" href="../../ut4/index.html">
+<span>UT4 - HTML: estructura y contenido de interfaces web</span>
+<span>›</span>
+</a>
+<!-- UT5 -->
+<a class="sidebar-ut-cerrada" href="../../ut5/index.html">
+<span>UT5 - CSS: fundamentos y diseño visual</span>
+<span>›</span>
+</a>
+<!-- UT6 -->
+<a class="sidebar-ut-cerrada" href="../../ut6/index.html"><span>UT6 - CSS: maquetación y diseño avanzado</span><span>›</span></a>
+<!-- UT7 -->
+<a class="sidebar-ut-cerrada" href="../../ut7/index.html">
+<span>UT7 - Diseño web responsive</span><span>›</span>
+</a>
+<!-- UT8 ACTIVA -->
+<div class="menu-desplegable">
+<div class="menu-cabecera menu-cabecera-activa">
+<a class="menu-titulo" href="../index.html">UT8 - Recursos gráficos e imágenes para la web</a>
+<button aria-expanded="true" aria-label="Mostrar u ocultar UT8" class="boton-desplegar" data-target="submenu-ut8" type="button">⌄</button>
+</div>
+<div class="submenu submenu-abierto" id="submenu-ut8"><a class="enlace-apartado-simple" href="../8-1/index.html">8.1 Introducción a los recursos gráficos en la web</a><a class="enlace-apartado-simple" href="../8-2/index.html">8.2 Imágenes de mapa de bits y vectoriales</a><a class="enlace-apartado-simple" href="../8-3/index.html">8.3 Características de las imágenes digitales</a><a class="enlace-apartado-simple" href="../8-4/index.html">8.4 Formatos de imagen para la web</a><a class="enlace-apartado-simple" href="../8-5/index.html">8.5 Herramientas de creación y tratamiento de imágenes</a><a class="enlace-apartado-simple" href="../8-6/index.html">8.6 Optimización de imágenes para la web</a><a class="enlace-apartado-simple" href="../8-7/index.html">8.7 Propiedad intelectual, derechos de autor y licencias</a><a class="enlace-apartado-simple" href="../8-8/index.html">8.8 Gestión de recursos gráficos en un proyecto web</a><div class="menu-desplegable menu-apartado"><div class="menu-cabecera menu-cabecera-activa"><a class="menu-titulo" href="index.html">✏️ Resumen de la UT8</a><button aria-expanded="true" aria-label="Mostrar u ocultar el resumen de la UT8" class="boton-desplegar" data-target="submenu-resumen" type="button">⌄</button></div><div class="submenu submenu-apartados submenu-abierto" id="submenu-resumen"><a href="#vision-global">Visión global de la unidad</a><a href="#recursos">Recursos gráficos en la web</a><a href="#tipos">Imágenes de mapa de bits y vectoriales</a><a href="#caracteristicas">Características de las imágenes digitales</a><a href="#formatos">Formatos de imagen para la web</a><a href="#herramientas">Herramientas de creación y tratamiento</a><a href="#optimizacion">Optimización de imágenes para la web</a><a href="#licencias">Propiedad intelectual y licencias</a><a href="#gestion">Gestión de recursos gráficos</a><a href="#buenas-practicas">Buenas prácticas</a><a href="#ideas-clave">Ideas clave para recordar</a></div></div><a class="enlace-apartado-simple" href="../actividades/index.html">📝 Actividades de la UT8</a></div>
+</div>
+<!-- RESTO DE UNIDADES -->
+<a class="sidebar-ut-cerrada" href="../../ut9/index.html">
+<span>UT9 - Audio, vídeo, animaciones e interactividad</span>
+<span>›</span>
+</a>
+<a class="sidebar-ut-cerrada" href="../../ut10/index.html">
+<span>UT10 - Accesibilidad web</span>
+<span>›</span>
+</a>
+<a class="sidebar-ut-cerrada" href="../../ut11/index.html">
+<span>UT11 - Usabilidad y evaluación de interfaces web</span>
+<span>›</span>
+</a>
+</aside>
+<!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+<main class="contenido-ut"><div class="migas"><a aria-label="Volver a la página principal" class="miga-inicio" href="../../../index.html">🏠</a><span class="miga-separador">›</span><a class="miga-modulo" href="../../index.html">DIW</a><span class="miga-separador">›</span><a class="miga-modulo" href="../index.html">UT8</a><span class="miga-separador">›</span><span class="miga-actual">Resumen</span></div><h1>✏️ Resumen de la UT8</h1><div class="introduccion-ut"><p>En esta unidad hemos aprendido a <strong>crear, tratar, seleccionar y optimizar recursos gráficos para la web</strong>, respetando la guía de estilo y los derechos de autor.</p><p>Este resumen reúne los contenidos esenciales de los apartados 8.1 a 8.8 como guía rápida de repaso, con tablas, ejemplos y aplicaciones a StudyFlow.</p></div><section class="apartado-ut" id="vision-global"><h2>Visión global de la unidad</h2><p>Preparar imágenes para la web implica seleccionar, crear, tratar, optimizar y verificar recursos adecuados a la interfaz.</p><div class="mapa-resumen"><div class="mapa-nodo mapa-principal">RECURSOS GRÁFICOS PARA LA WEB</div><div class="mapa-flecha">↓</div><div class="mapa-columnas"><div class="mapa-nodo"><strong>Selección</strong><span>Tipos · características · formatos</span></div><div class="mapa-nodo"><strong>Preparación</strong><span>GIMP · Inkscape · exportación · Squoosh</span></div><div class="mapa-nodo"><strong>Gestión</strong><span>Licencias · guía de estilo · organización</span></div></div><div class="mapa-flecha">↓</div><div class="mapa-nodo mapa-principal">VERIFICACIÓN: calidad + rendimiento + legalidad</div></div><div class="caja caja-importante"><span class="caja-titulo">📌 Idea fundamental</span><p>Un recurso adecuado cumple su función visual, tiene un peso razonable y puede utilizarse legalmente.</p></div></section><section class="apartado-ut" id="recursos"><h2>Recursos gráficos en la web</h2><div class="rejilla-resumen"><div class="tarjeta-resumen"><span>🖼️</span><strong>Informar</strong><p>Fotografías, diagramas y capturas que transmiten información.</p></div><div class="tarjeta-resumen"><span>🧭</span><strong>Orientar</strong><p>Iconos y señales que facilitan la navegación.</p></div><div class="tarjeta-resumen"><span>🎨</span><strong>Identificar</strong><p>Logotipos e ilustraciones coherentes con la identidad visual.</p></div></div><div class="caja caja-atencion"><span class="caja-titulo">⚠️ Atención</span><p>Una imagen decorativa no debe dificultar la lectura ni añadir peso innecesario.</p></div></section><section class="apartado-ut" id="tipos"><h2>Imágenes de mapa de bits y vectoriales</h2><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th scope="col">Característica</th><th scope="col">Mapa de bits</th><th scope="col">Vectorial</th></tr></thead><tbody><tr><td>Representación</td><td>Cuadrícula de píxeles</td><td>Formas y trazados</td></tr><tr><td>Ampliación</td><td>Puede perder nitidez</td><td>Las formas se recalculan</td></tr><tr><td>Uso</td><td>Fotografías y capturas</td><td>Iconos y logotipos</td></tr><tr><td>Formatos</td><td>JPEG, PNG, WebP</td><td>SVG</td></tr></tbody></table></div><div class="caja caja-importante"><span class="caja-titulo">📌 Recuerda</span><p>Rasterizar convierte formas en píxeles; vectorizar intenta reconstruir formas. Ninguna conversión recupera automáticamente detalle perdido.</p></div></section><section class="apartado-ut" id="caracteristicas"><h2>Características de las imágenes digitales</h2><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th scope="col">Concepto</th><th scope="col">Significado</th></tr></thead><tbody><tr><td>Dimensiones</td><td>Anchura × altura en píxeles</td></tr><tr><td>PPI / DPI</td><td>Píxeles por pulgada / puntos de impresión por pulgada</td></tr><tr><td>DPR</td><td>Relación entre píxeles físicos y CSS</td></tr><tr><td>Profundidad</td><td>Bits por píxel o canal; n bits permiten 2ⁿ combinaciones</td></tr><tr><td>RGB</td><td>24 bits: 8 por canal, 16.777.216 combinaciones</td></tr><tr><td>RGBA</td><td>32 bits: 24 de color y 8 de alfa</td></tr><tr><td>Alfa</td><td>Opacidad: transparente, parcial u opaco</td></tr></tbody></table></div><h3>Tamaño teórico sin comprimir</h3><pre class="codigo-resumen"><code>Bytes = anchura × altura × bits por píxel / 8
+1920 × 1080 × 24 / 8 = 6.220.800 bytes
+≈ 6,22 MB (≈ 5,93 MiB)</code></pre><div class="caja caja-atencion"><span class="caja-titulo">⚠️ Atención</span><p>El peso real depende de la codificación, compresión y metadatos. Cambiar solo los PPI no reduce el número de píxeles.</p></div></section><section class="apartado-ut" id="formatos"><h2>Formatos de imagen para la web</h2><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th scope="col">Formato</th><th scope="col">Compresión</th><th scope="col">Uso habitual</th></tr></thead><tbody><tr><td>JPEG</td><td>Con pérdida</td><td>Fotografías</td></tr><tr><td>PNG</td><td>Sin pérdida</td><td>Capturas y transparencia alfa</td></tr><tr><td>GIF</td><td>Sin pérdida de índices</td><td>Animación sencilla, hasta 256 colores por fotograma</td></tr><tr><td>APNG</td><td>Sin pérdida</td><td>Animación con alfa</td></tr><tr><td>SVG</td><td>Vectorial</td><td>Iconos y logotipos</td></tr><tr><td>WebP</td><td>Con o sin pérdida</td><td>Fotografías, gráficos y animación</td></tr><tr><td>AVIF</td><td>Con o sin pérdida</td><td>Fotografías y gráficos</td></tr></tbody></table></div><div class="caja caja-importante"><span class="caja-titulo">📌 Recuerda</span><p>XCF, PSD, RAW y TIFF pueden servir como originales o archivos de trabajo. Cambiar la extensión no convierte el formato.</p></div></section><section class="apartado-ut" id="herramientas"><h2>Herramientas de creación y tratamiento</h2><div class="rejilla-resumen"><div class="tarjeta-resumen"><span>🖌️</span><strong>GIMP</strong><p>Edición rasterizada: capas, máscaras, selección, recorte, escalado y ajustes. Guardar XCF.</p></div><div class="tarjeta-resumen"><span>✒️</span><strong>Inkscape</strong><p>Formas, nodos, trazados, rellenos y bordes. Conservar SVG editable.</p></div><div class="tarjeta-resumen"><span>📐</span><strong>Figma</strong><p>Diseño de interfaces y recursos coherentes con la guía de estilo.</p></div></div><div class="caja caja-ejemplo"><span class="caja-titulo">💻 Ejemplo DAW · StudyFlow</span><p>Editar una portada en GIMP y exportarla a WebP; diseñar iconos en Inkscape y exportarlos a SVG.</p></div></section><section class="apartado-ut" id="optimizacion"><h2>Optimización de imágenes para la web</h2><p>Redimensionar modifica las dimensiones; recortar elimina zonas de la imagen. La compresión con pérdida descarta información; la compresión sin pérdida conserva los datos representados.</p><div class="rejilla-resumen"><div class="tarjeta-resumen"><span>📏</span><strong>Dimensiones</strong><p>Ajustar al tamaño de uso sin deformar.</p></div><div class="tarjeta-resumen"><span>⚙️</span><strong>Squoosh</strong><p>Comparar formatos, calidad y peso antes de exportar.</p></div><div class="tarjeta-resumen"><span>🔍</span><strong>DevTools</strong><p>Comprobar las imágenes descargadas en Network con la caché desactivada.</p></div></div><pre class="codigo-resumen"><code>Reducción (%) = (peso original - peso final) / peso original × 100
+(1200 - 150) / 1200 × 100 = 87,5 %</code></pre><div class="caja caja-atencion"><span class="caja-titulo">⚠️ Atención</span><p>Los pesos del ejemplo son simulados. Comparar siempre calidad visual y tamaño real, no solo el porcentaje.</p></div></section><section class="apartado-ut" id="licencias"><h2>Propiedad intelectual y licencias</h2><p>Los derechos morales protegen, entre otros aspectos, la autoría e integridad; los patrimoniales regulan la explotación. Una licencia concede permisos bajo determinadas condiciones. El registro es voluntario y tiene valor probatorio.</p><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th scope="col">Licencia</th><th scope="col">Uso comercial</th><th scope="col">Compartir adaptaciones</th></tr></thead><tbody><tr><td>CC BY</td><td>Sí</td><td>Sí</td></tr><tr><td>CC BY-SA</td><td>Sí</td><td>Sí, con SA</td></tr><tr><td>CC BY-ND</td><td>Sí</td><td>No</td></tr><tr><td>CC BY-NC</td><td>No</td><td>Sí</td></tr><tr><td>CC BY-NC-SA</td><td>No</td><td>Sí, con SA</td></tr><tr><td>CC BY-NC-ND</td><td>No</td><td>No</td></tr></tbody></table></div><p>CC0 permite renunciar a derechos en la medida legalmente posible; el dominio público no equivale a cualquier imagen accesible en Internet. Documentar autor, fuente, licencia y modificaciones, y título cuando esté disponible.</p><div class="caja caja-atencion"><span class="caja-titulo">⚠️ Atención</span><p>Citar al autor no sustituye el permiso de uso. Revisar también las condiciones de bancos de imágenes y derechos de terceros.</p></div></section><section class="apartado-ut" id="gestion"><h2>Gestión de recursos gráficos</h2><p>Organizar los archivos publicados y originales editables por separado, con nombres descriptivos, sin espacios y coherentes.</p><pre class="codigo-resumen"><code>studyflow/
+  assets/img/logos/
+  assets/img/iconos/
+  assets/img/fotografias/
+  originales/raster/
+  originales/vector/
+  documentacion/inventario-recursos.csv</code></pre><div class="tabla-responsive"><table class="tabla-apuntes"><thead><tr><th scope="col">Recurso</th><th scope="col">Decisión de ejemplo</th></tr></thead><tbody><tr><td>Logotipo</td><td>SVG y proporciones originales</td></tr><tr><td>Iconos</td><td>Cuadrícula 24 × 24, trazo uniforme</td></tr><tr><td>Portada</td><td>16:9, formato optimizado</td></tr><tr><td>Inventario</td><td>Procedencia, licencia y modificaciones</td></tr></tbody></table></div><div class="caja caja-ejemplo"><span class="caja-titulo">💻 Ejemplo DAW · StudyFlow</span><p>Planificar → crear u obtener → editar → exportar → optimizar → integrar → verificar y documentar.</p></div></section><section class="apartado-ut" id="buenas-practicas"><h2>Buenas prácticas</h2><div class="rejilla-resumen"><div class="tarjeta-resumen"><span>🎯</span><strong>Elegir según finalidad</strong><p>No usar un formato por costumbre.</p></div><div class="tarjeta-resumen"><span>💾</span><strong>Conservar originales</strong><p>Evitar sobrescribir archivos editables.</p></div><div class="tarjeta-resumen"><span>📐</span><strong>Mantener proporciones</strong><p>No deformar ni ampliar sin necesidad.</p></div><div class="tarjeta-resumen"><span>⚡</span><strong>Optimizar</strong><p>Comparar peso y calidad.</p></div><div class="tarjeta-resumen"><span>🎨</span><strong>Unificar estilo</strong><p>Respetar paleta, trazos y proporciones.</p></div><div class="tarjeta-resumen"><span>⚖️</span><strong>Comprobar permisos</strong><p>Registrar licencias y atribuciones.</p></div></div></section><section class="apartado-ut" id="ideas-clave"><h2>Ideas clave para recordar</h2><div class="caja caja-importante resumen-final"><span class="caja-titulo">📌 Repaso final de la UT8</span><ul><li>Cada recurso gráfico debe responder a una finalidad.</li><li>Los mapas de bits utilizan píxeles; los vectores, formas geométricas.</li><li>Dimensiones, densidad, profundidad y peso son conceptos diferentes.</li><li>El formato depende del contenido, transparencia, calidad y compatibilidad.</li><li>GIMP e Inkscape permiten crear y tratar recursos conservando originales.</li><li>Squoosh permite comparar exportaciones y optimizar el peso.</li><li>Las licencias determinan qué usos y modificaciones están permitidos.</li><li>La guía de estilo y el inventario garantizan coherencia y trazabilidad.</li><li>Verificar los recursos dentro de la interfaz antes de publicar.</li></ul></div><p>En las actividades de la UT8 aplicaremos estos conocimientos a los recursos gráficos de StudyFlow.</p></section><div class="navegacion-paginas"><a class="nav-pagina nav-anterior" href="../8-8/index.html"><span class="nav-etiqueta">← Anterior</span><strong>8.8 Gestión de recursos gráficos en un proyecto web</strong></a><a class="nav-pagina nav-siguiente" href="../actividades/index.html"><span class="nav-etiqueta">Siguiente →</span><strong>Actividades de la UT8</strong></a></div></main>
+<!-- ==========================================
+     ÍNDICE DERECHO
+========================================== -->
+<aside class="indice-derecho"><h2>Contenidos del resumen</h2><ul><li><a href="#vision-global">Visión global de la unidad</a></li><li><a href="#recursos">Recursos gráficos en la web</a></li><li><a href="#tipos">Imágenes de mapa de bits y vectoriales</a></li><li><a href="#caracteristicas">Características de las imágenes digitales</a></li><li><a href="#formatos">Formatos de imagen para la web</a></li><li><a href="#herramientas">Herramientas de creación y tratamiento</a></li><li><a href="#optimizacion">Optimización de imágenes para la web</a></li><li><a href="#licencias">Propiedad intelectual y licencias</a></li><li><a href="#gestion">Gestión de recursos gráficos</a></li><li><a href="#buenas-practicas">Buenas prácticas</a></li><li><a href="#ideas-clave">Ideas clave para recordar</a></li></ul></aside>
+</div>
+<!-- ==========================================
+       PIE DE PÁGINA
+  ========================================== -->
+<footer class="footer">
+<p>
+      Material elaborado por
+      <strong>Eva Ballestero Cubeles</strong>
+      · Licencia
+      <span class="licencia">CC BY-NC-SA 4.0</span>
+<a aria-label="Licencia Creative Commons BY-NC-SA 4.0" class="enlace-licencia" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener noreferrer" target="_blank">
+<img alt="Licencia Creative Commons BY-NC-SA 4.0" class="icono-licencia" src="../../../img/licencias/cc-by-nc-sa.png"/>
+</a>
+</p>
+</footer>
+<!-- ==========================================
+       JAVASCRIPT GENERAL
+  ========================================== -->
+<script src="../../../js/modulos.js"></script>
+<script>
+
+    /* ==========================================
+       MENÚ DE MÓDULOS
+    ========================================== */
+
+    const menuModulos = document.getElementById("menuModulos");
+
+    const botonTema = document.getElementById("botonTema");
+
+    if (typeof modulos !== "undefined") {
+
+      const modulosActivos = modulos.filter(
+        modulo => modulo.activo === true
+      );
+
+      modulosActivos.forEach(modulo => {
+
+        const enlace = document.createElement("a");
+
+        enlace.href =
+          `../../../${modulo.carpeta}/index.html`;
+
+        enlace.textContent = modulo.siglas;
+
+        enlace.title = modulo.nombre;
+
+        if (modulo.siglas === "DIW") {
+          enlace.style.color = "var(--verde-principal)";
+        }
+
+        menuModulos.appendChild(enlace);
+
+      });
+
+    }
+
+    /* ==========================================
+       MODO CLARO Y OSCURO
+    ========================================== */
+
+    const temaGuardado = localStorage.getItem("tema");
+
+    if (temaGuardado === "oscuro") {
+
+      document.body.classList.add("modo-oscuro");
+
+      botonTema.textContent = "🌙";
+
+    }
+
+    botonTema.addEventListener("click", () => {
+
+      document.body.classList.toggle("modo-oscuro");
+
+      const estaOscuro =
+        document.body.classList.contains("modo-oscuro");
+
+      botonTema.textContent =
+        estaOscuro ? "🌙" : "☀️";
+
+      localStorage.setItem(
+        "tema",
+        estaOscuro ? "oscuro" : "claro"
+      );
+
+    });
+
+    /* ==========================================
+       MENÚS DESPLEGABLES
+    ========================================== */
+
+    const botonesDesplegar =
+      document.querySelectorAll(".boton-desplegar");
+
+    botonesDesplegar.forEach((boton) => {
+
+      boton.addEventListener("click", () => {
+
+        const idSubmenu =
+          boton.getAttribute("data-target");
+
+        const submenu =
+          document.getElementById(idSubmenu);
+
+        if (!submenu) return;
+
+        const estaAbierto =
+          submenu.classList.contains("submenu-abierto");
+
+        if (estaAbierto) {
+
+          submenu.classList.remove("submenu-abierto");
+
+          boton.textContent = "›";
+
+          boton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+        } else {
+
+          submenu.classList.add("submenu-abierto");
+
+          boton.textContent = "⌄";
+
+          boton.setAttribute(
+            "aria-expanded",
+            "true"
+          );
+
+        }
+
+      });
+
+    });
+
+  </script>
+</body>
+</html>
